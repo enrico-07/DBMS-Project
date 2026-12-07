@@ -49,6 +49,7 @@ ALTER TABLE IF EXISTS ingredient_aliases ENABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS ingredient_substitutes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS cuisines ENABLE ROW LEVEL SECURITY;
 ALTER TABLE IF EXISTS categories ENABLE ROW LEVEL SECURITY;
+ALTER TABLE IF EXISTS ingredient_varieties ENABLE ROW LEVEL SECURITY;
 
 -- ----------------------------------------------------------------------------
 -- STEP 3: CREATE EXACTLY ONE CLEAN POLICY PER TABLE
@@ -76,13 +77,21 @@ CREATE POLICY "Public Access on Ingredient Aliases" ON ingredient_aliases FOR AL
 CREATE POLICY "Public Access on Ingredient Substitutes" ON ingredient_substitutes FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Public Access on Cuisines" ON cuisines FOR ALL USING (true) WITH CHECK (true);
 CREATE POLICY "Public Access on Categories" ON categories FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "Public Access on Ingredient Varieties" ON ingredient_varieties FOR ALL USING (true) WITH CHECK (true);
 
 -- ----------------------------------------------------------------------------
--- STEP 4: HARDEN FUNCTION SEARCH PATH
+-- STEP 4: HARDEN FUNCTION SEARCH PATH (when trigger functions exist)
 -- (Resolves "Function Search Path Mutable" warnings)
 -- ----------------------------------------------------------------------------
-ALTER FUNCTION public.fn_update_recipe_rating() SET search_path = public;
-ALTER FUNCTION public.fn_touch_recipe_updated_at() SET search_path = public;
+DO $$
+BEGIN
+    IF to_regprocedure('public.fn_update_recipe_rating()') IS NOT NULL THEN
+        ALTER FUNCTION public.fn_update_recipe_rating() SET search_path = public;
+    END IF;
+    IF to_regprocedure('public.fn_touch_recipe_updated_at()') IS NOT NULL THEN
+        ALTER FUNCTION public.fn_touch_recipe_updated_at() SET search_path = public;
+    END IF;
+END $$;
 
 -- ----------------------------------------------------------------------------
 -- STEP 5: SECURITY INVOKER ON DATABASE VIEWS

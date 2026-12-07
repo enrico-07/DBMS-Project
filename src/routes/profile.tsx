@@ -1,5 +1,5 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
 import {
   User,
   Heart,
@@ -22,23 +22,23 @@ import {
   Sliders,
   Laptop,
   X,
-} from 'lucide-react';
-import { PageHeading } from '@/components/recipe-card';
-import { useVault } from '@/components/vault-provider';
-import { ThemeSlider } from '@/components/theme-slider';
-import { Switch } from '@/components/ui/switch';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { pageMeta } from '@/lib/metadata';
-import { HEALTH_CONDITIONS } from '@/lib/recipes';
-import { toast } from 'sonner';
+} from "lucide-react";
+import { PageHeading } from "@/components/recipe-card";
+import { useVault } from "@/components/vault-provider";
+import { ThemeSlider } from "@/components/theme-slider";
+import { Switch } from "@/components/ui/switch";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { pageMeta } from "@/lib/metadata";
+import { HEALTH_CONDITIONS } from "@/lib/recipes";
+import { toast } from "sonner";
 
-export const Route = createFileRoute('/profile')({
+export const Route = createFileRoute("/profile")({
   component: Profile,
   head: () =>
     pageMeta(
-      'Kitchen Profile, Security & Preferences · RecipeVault',
-      'Personalize kitchen identity, account security, dietary restrictions, and cooking preferences.'
+      "Kitchen Profile, Security & Preferences · RecipeVault",
+      "Personalize kitchen identity, account security, dietary restrictions, and cooking preferences.",
     ),
 });
 
@@ -55,35 +55,35 @@ function Profile() {
   } = useVault();
 
   // Tab navigation
-  const [activeTab, setActiveTab] = useState<'profile' | 'security' | 'preferences'>('profile');
+  const [activeTab, setActiveTab] = useState<"profile" | "security" | "preferences">("profile");
 
   // Personal details state
   const [name, setName] = useState(currentUser.name);
   const [role, setRole] = useState(currentUser.role);
   const [bio, setBio] = useState(currentUser.bio);
-  const [phone, setPhone] = useState(currentUser.phone || '');
-  const [location, setLocation] = useState(currentUser.location || '');
+  const [phone, setPhone] = useState(currentUser.phone || "");
+  const [location, setLocation] = useState(currentUser.location || "");
   const [targetCookTime, setTargetCookTime] = useState(currentUser.targetCookTime || 30);
-  const [cookingSkill, setCookingSkill] = useState(currentUser.cookingSkill || 'Home Cook');
+  const [cookingSkill, setCookingSkill] = useState(currentUser.cookingSkill || "Home Cook");
 
   // Security details state
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [twoFactor, setTwoFactor] = useState(currentUser.twoFactorEnabled ?? false);
   const [sessionTimeout, setSessionTimeout] = useState(currentUser.sessionTimeout ?? 60);
 
   // Preference exclusions state
-  const [dislikedInput, setDislikedInput] = useState('');
+  const [dislikedInput, setDislikedInput] = useState("");
 
-  const cuisines = ['Italian', 'Mediterranean', 'American', 'Indian', 'Japanese', 'Mexican'];
-  const diets = ['Vegetarian', 'Vegan', 'High protein', 'Gluten-free', 'Balanced'];
+  const cuisines = ["Italian", "Mediterranean", "American", "Indian", "Japanese", "Mexican"];
+  const diets = ["Vegetarian", "Vegan", "High protein", "Gluten-free", "Balanced"];
   const healthConditionsList = Object.values(HEALTH_CONDITIONS);
 
   const handleSavePersonal = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim()) {
-      toast.error('Chef name cannot be empty');
+      toast.error("Chef name cannot be empty");
       return;
     }
     updateUserProfile({
@@ -93,38 +93,40 @@ function Profile() {
       phone: phone.trim(),
       location: location.trim(),
       targetCookTime: Number(targetCookTime),
-      cookingSkill: cookingSkill as any,
+      cookingSkill: cookingSkill as "Beginner" | "Home Cook" | "Seasoned Chef",
     });
-    toast.success('Personal profile details saved!');
+    toast.success("Personal profile details saved!");
   };
 
   const handleUpdatePassword = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newPassword) {
-      toast.error('Please enter a new password.');
+      toast.error("Please enter a new password.");
       return;
     }
     if (newPassword.length < 6) {
-      toast.error('Password should be at least 6 characters.');
+      toast.error("Password should be at least 6 characters.");
       return;
     }
     if (newPassword !== confirmPassword) {
-      toast.error('New passwords do not match.');
+      toast.error("New passwords do not match.");
       return;
     }
     updateUserProfile({
       password: newPassword,
     });
-    setCurrentPassword('');
-    setNewPassword('');
-    setConfirmPassword('');
-    toast.success('Account password updated securely.');
+    setCurrentPassword("");
+    setNewPassword("");
+    setConfirmPassword("");
+    toast.success("Account password updated securely.");
   };
 
   const handleToggle2FA = (checked: boolean) => {
     setTwoFactor(checked);
     updateUserProfile({ twoFactorEnabled: checked });
-    toast.success(checked ? 'Two-Factor Authentication enabled.' : 'Two-Factor Authentication disabled.');
+    toast.success(
+      checked ? "Two-Factor Authentication enabled." : "Two-Factor Authentication disabled.",
+    );
   };
 
   const handleSessionTimeoutChange = (val: number) => {
@@ -135,21 +137,21 @@ function Profile() {
 
   const toggleCuisine = (c: string) => {
     const next = currentUser.favoriteCuisines.includes(c)
-      ? currentUser.favoriteCuisines.filter(x => x !== c)
+      ? currentUser.favoriteCuisines.filter((x) => x !== c)
       : [...currentUser.favoriteCuisines, c];
     updateUserProfile({ favoriteCuisines: next });
   };
 
   const toggleDiet = (d: string) => {
     const next = currentUser.dietaryPreferences.includes(d)
-      ? currentUser.dietaryPreferences.filter(x => x !== d)
+      ? currentUser.dietaryPreferences.filter((x) => x !== d)
       : [...currentUser.dietaryPreferences, d];
     updateUserProfile({ dietaryPreferences: next });
   };
 
   const toggleHealth = (h: string) => {
     const next = currentUser.healthConditions.includes(h)
-      ? currentUser.healthConditions.filter(x => x !== h)
+      ? currentUser.healthConditions.filter((x) => x !== h)
       : [...currentUser.healthConditions, h];
     updateUserProfile({ healthConditions: next });
   };
@@ -161,13 +163,13 @@ function Profile() {
     updateUserProfile({
       dislikedIngredients: [...currentUser.dislikedIngredients, dislikedInput.trim()],
     });
-    setDislikedInput('');
-    toast.success('Disliked ingredient filter added');
+    setDislikedInput("");
+    toast.success("Disliked ingredient filter added");
   };
 
   const removeDisliked = (name: string) => {
     updateUserProfile({
-      dislikedIngredients: currentUser.dislikedIngredients.filter(x => x !== name),
+      dislikedIngredients: currentUser.dislikedIngredients.filter((x) => x !== name),
     });
   };
 
@@ -178,7 +180,11 @@ function Profile() {
         title="Kitchen Profile & Account Settings"
         description="Fine-tune your personal identity, login credentials, culinary tastes, and dietary intelligence rules."
         action={
-          <Button asChild variant="outline" className="rounded-full gap-1.5 text-xs h-8.5 sm:h-9 px-3.5 sm:px-4 w-full sm:w-auto justify-center shadow-sm">
+          <Button
+            asChild
+            variant="outline"
+            className="rounded-full gap-1.5 text-xs h-8.5 sm:h-9 px-3.5 sm:px-4 w-full sm:w-auto justify-center shadow-sm"
+          >
             <Link to="/login">
               <LogIn size={14} /> Switch / Register
             </Link>
@@ -203,7 +209,7 @@ function Profile() {
             </span>
             {currentUser.loginMethod && (
               <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-primary/10 text-primary border border-primary/20">
-                {currentUser.loginMethod === 'google' ? 'Google Connected' : 'Email Verified'}
+                {currentUser.loginMethod === "google" ? "Google Connected" : "Email Verified"}
               </span>
             )}
           </div>
@@ -222,7 +228,9 @@ function Profile() {
         {/* Live Relational Stats */}
         <div className="grid grid-cols-3 gap-2.5 w-full md:w-auto border-t md:border-t-0 md:border-l border-border/80 pt-4 md:pt-0 md:pl-6 text-center shrink-0">
           <div className="p-2 sm:p-2.5 rounded-xl bg-secondary/50 md:bg-secondary/30 border border-border/40">
-            <strong className="text-xl font-serif text-primary block tabular">{saved.length}</strong>
+            <strong className="text-xl font-serif text-primary block tabular">
+              {saved.length}
+            </strong>
             <span className="text-[9.5px] sm:text-[10px] text-muted-foreground font-semibold uppercase tracking-wider block mt-0.5">
               Saved
             </span>
@@ -235,7 +243,7 @@ function Profile() {
           </div>
           <div className="p-2 sm:p-2.5 rounded-xl bg-secondary/50 md:bg-secondary/30 border border-border/40">
             <strong className="text-xl font-serif text-primary block tabular">
-              {items.filter(r => r.createdBy === currentUser.id).length}
+              {items.filter((r) => r.createdBy === currentUser.id).length}
             </strong>
             <span className="text-[9.5px] sm:text-[10px] text-muted-foreground font-semibold uppercase tracking-wider block mt-0.5">
               Created
@@ -256,7 +264,7 @@ function Profile() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
-          {allUsers.slice(0, 3).map(u => {
+          {allUsers.slice(0, 3).map((u) => {
             const isActive = currentUser.id === u.id;
             return (
               <button
@@ -264,18 +272,18 @@ function Profile() {
                 type="button"
                 className={`flex items-start gap-3 p-3.5 rounded-xl border text-left transition-all cursor-pointer ${
                   isActive
-                    ? 'border-clay bg-card shadow-sm ring-1 ring-clay'
-                    : 'border-border bg-card/60 hover:bg-card'
+                    ? "border-clay bg-card shadow-sm ring-1 ring-clay"
+                    : "border-border bg-card/60 hover:bg-card"
                 }`}
                 onClick={() => {
                   switchUser(u.id);
                   setName(u.name);
                   setRole(u.role);
                   setBio(u.bio);
-                  setPhone(u.phone || '');
-                  setLocation(u.location || '');
+                  setPhone(u.phone || "");
+                  setLocation(u.location || "");
                   setTargetCookTime(u.targetCookTime || 30);
-                  setCookingSkill(u.cookingSkill || 'Home Cook');
+                  setCookingSkill(u.cookingSkill || "Home Cook");
                   setTwoFactor(u.twoFactorEnabled ?? false);
                   setSessionTimeout(u.sessionTimeout ?? 60);
                 }}
@@ -285,7 +293,9 @@ function Profile() {
                 </span>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1.5 mb-1">
-                    <strong className="text-xs font-semibold text-foreground truncate">{u.name}</strong>
+                    <strong className="text-xs font-semibold text-foreground truncate">
+                      {u.name}
+                    </strong>
                     {isActive && (
                       <span className="text-[9.5px] font-bold text-clay uppercase tracking-wider bg-peach/40 px-2 py-0.5 rounded-full shrink-0 border border-clay/30">
                         Active
@@ -306,11 +316,11 @@ function Profile() {
       <div className="flex items-center gap-2 border-b border-border mb-5 sm:mb-7 pb-2.5 pt-1 overflow-x-auto no-scrollbar scroll-smooth w-full min-w-0">
         <button
           type="button"
-          onClick={() => setActiveTab('profile')}
+          onClick={() => setActiveTab("profile")}
           className={`h-9 px-3.5 sm:px-4 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 border whitespace-nowrap cursor-pointer active:scale-[0.98] ${
-            activeTab === 'profile'
-              ? 'bg-primary text-primary-foreground border-primary shadow-sm font-semibold'
-              : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-secondary'
+            activeTab === "profile"
+              ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold"
+              : "bg-card border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
           }`}
         >
           <User size={14} className="shrink-0" /> Profile & Identity
@@ -318,11 +328,11 @@ function Profile() {
 
         <button
           type="button"
-          onClick={() => setActiveTab('security')}
+          onClick={() => setActiveTab("security")}
           className={`h-9 px-3.5 sm:px-4 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 border whitespace-nowrap cursor-pointer active:scale-[0.98] ${
-            activeTab === 'security'
-              ? 'bg-primary text-primary-foreground border-primary shadow-sm font-semibold'
-              : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-secondary'
+            activeTab === "security"
+              ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold"
+              : "bg-card border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
           }`}
         >
           <Shield size={14} className="shrink-0" /> Security & Auth
@@ -330,11 +340,11 @@ function Profile() {
 
         <button
           type="button"
-          onClick={() => setActiveTab('preferences')}
+          onClick={() => setActiveTab("preferences")}
           className={`h-9 px-3.5 sm:px-4 rounded-full text-xs font-medium transition-all flex items-center gap-1.5 shrink-0 border whitespace-nowrap cursor-pointer active:scale-[0.98] ${
-            activeTab === 'preferences'
-              ? 'bg-primary text-primary-foreground border-primary shadow-sm font-semibold'
-              : 'bg-card border-border text-muted-foreground hover:text-foreground hover:bg-secondary'
+            activeTab === "preferences"
+              ? "bg-primary text-primary-foreground border-primary shadow-sm font-semibold"
+              : "bg-card border-border text-muted-foreground hover:text-foreground hover:bg-secondary"
           }`}
         >
           <Sliders size={14} className="shrink-0" /> Culinary Tastes
@@ -342,7 +352,7 @@ function Profile() {
       </div>
 
       {/* TAB 1: Personal Details Form */}
-      {activeTab === 'profile' && (
+      {activeTab === "profile" && (
         <form onSubmit={handleSavePersonal} className="space-y-4 sm:space-y-6">
           <div className="bg-card border border-border p-4 sm:p-6 rounded-2xl shadow-sm space-y-4">
             <div className="border-b border-border pb-3.5">
@@ -364,7 +374,7 @@ function Profile() {
                 <label className="text-xs font-semibold text-foreground">Chef Display Name</label>
                 <Input
                   value={name}
-                  onChange={e => setName(e.target.value)}
+                  onChange={(e) => setName(e.target.value)}
                   placeholder="e.g. Maya Lin"
                   className="text-xs h-9"
                   required
@@ -372,10 +382,12 @@ function Profile() {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-foreground">Culinary Title / Specialty</label>
+                <label className="text-xs font-semibold text-foreground">
+                  Culinary Title / Specialty
+                </label>
                 <Input
                   value={role}
-                  onChange={e => setRole(e.target.value)}
+                  onChange={(e) => setRole(e.target.value)}
                   placeholder="e.g. Plant-forward Home Cook"
                   className="text-xs h-9"
                 />
@@ -385,7 +397,7 @@ function Profile() {
                 <label className="text-xs font-semibold text-foreground">Contact Phone</label>
                 <Input
                   value={phone}
-                  onChange={e => setPhone(e.target.value)}
+                  onChange={(e) => setPhone(e.target.value)}
                   placeholder="e.g. +1 (555) 349-2910"
                   className="text-xs h-9"
                 />
@@ -395,7 +407,7 @@ function Profile() {
                 <label className="text-xs font-semibold text-foreground">Kitchen Location</label>
                 <Input
                   value={location}
-                  onChange={e => setLocation(e.target.value)}
+                  onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Portland, Oregon"
                   className="text-xs h-9"
                 />
@@ -405,33 +417,41 @@ function Profile() {
                 <label className="text-xs font-semibold text-foreground">Cooking Skill Level</label>
                 <select
                   value={cookingSkill}
-                  onChange={e => setCookingSkill(e.target.value as any)}
+                  onChange={(e) =>
+                    setCookingSkill(e.target.value as "Beginner" | "Home Cook" | "Seasoned Chef")
+                  }
                   className="w-full h-9 rounded-md border border-input bg-background px-3 py-1 text-xs shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                 >
                   <option value="Beginner">Beginner — Learning Kitchen Basics</option>
                   <option value="Home Cook">Home Cook — Confident Weeknight Cook</option>
-                  <option value="Seasoned Chef">Seasoned Chef — Advanced Technique & Experiments</option>
+                  <option value="Seasoned Chef">
+                    Seasoned Chef — Advanced Technique & Experiments
+                  </option>
                 </select>
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-foreground">Weeknight Cooking Time Goal (Minutes)</label>
+                <label className="text-xs font-semibold text-foreground">
+                  Weeknight Cooking Time Goal (Minutes)
+                </label>
                 <Input
                   type="number"
                   min="10"
                   max="180"
                   value={targetCookTime}
-                  onChange={e => setTargetCookTime(Number(e.target.value))}
+                  onChange={(e) => setTargetCookTime(Number(e.target.value))}
                   className="text-xs h-9"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5 pt-1">
-              <label className="text-xs font-semibold text-foreground">Kitchen Bio & Cooking Story</label>
+              <label className="text-xs font-semibold text-foreground">
+                Kitchen Bio & Cooking Story
+              </label>
               <textarea
                 value={bio}
-                onChange={e => setBio(e.target.value)}
+                onChange={(e) => setBio(e.target.value)}
                 rows={3}
                 className="w-full rounded-md border border-input bg-background px-3 py-2 text-xs shadow-xs focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
                 placeholder="Tell other cooks about your favorite flavors and kitchen rituals…"
@@ -439,7 +459,10 @@ function Profile() {
             </div>
 
             <div className="flex justify-end pt-2">
-              <Button type="submit" className="w-full sm:w-auto rounded-full bg-primary text-primary-foreground gap-1.5 text-xs h-9 shadow-xs justify-center">
+              <Button
+                type="submit"
+                className="w-full sm:w-auto rounded-full bg-primary text-primary-foreground gap-1.5 text-xs h-9 shadow-xs justify-center"
+              >
                 <Save size={14} /> Save Profile Changes
               </Button>
             </div>
@@ -448,10 +471,13 @@ function Profile() {
       )}
 
       {/* TAB 2: Security & Credentials */}
-      {activeTab === 'security' && (
+      {activeTab === "security" && (
         <div className="space-y-4 sm:space-y-6">
           {/* Password update form */}
-          <form onSubmit={handleUpdatePassword} className="bg-card border border-border p-4 sm:p-6 rounded-2xl shadow-sm space-y-4">
+          <form
+            onSubmit={handleUpdatePassword}
+            className="bg-card border border-border p-4 sm:p-6 rounded-2xl shadow-sm space-y-4"
+          >
             <div className="border-b border-border pb-3.5">
               <div className="flex items-center gap-2.5 mb-1.5">
                 <div className="w-8 h-8 rounded-xl bg-primary/15 text-primary flex items-center justify-center shrink-0 border border-primary/20 shadow-2xs">
@@ -473,7 +499,7 @@ function Profile() {
                   type="password"
                   placeholder="Enter current password"
                   value={currentPassword}
-                  onChange={e => setCurrentPassword(e.target.value)}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
                   className="text-xs h-9"
                 />
               </div>
@@ -484,25 +510,30 @@ function Profile() {
                   type="password"
                   placeholder="Minimum 6 characters"
                   value={newPassword}
-                  onChange={e => setNewPassword(e.target.value)}
+                  onChange={(e) => setNewPassword(e.target.value)}
                   className="text-xs h-9"
                 />
               </div>
 
               <div className="space-y-1.5 sm:col-span-2">
-                <label className="text-xs font-semibold text-foreground">Confirm New Passphrase</label>
+                <label className="text-xs font-semibold text-foreground">
+                  Confirm New Passphrase
+                </label>
                 <Input
                   type="password"
                   placeholder="Re-enter new password"
                   value={confirmPassword}
-                  onChange={e => setConfirmPassword(e.target.value)}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
                   className="text-xs h-9 max-w-sm"
                 />
               </div>
             </div>
 
             <div className="flex justify-end pt-2">
-              <Button type="submit" className="w-full sm:w-auto rounded-full bg-primary text-primary-foreground gap-1.5 text-xs h-9 shadow-xs justify-center">
+              <Button
+                type="submit"
+                className="w-full sm:w-auto rounded-full bg-primary text-primary-foreground gap-1.5 text-xs h-9 shadow-xs justify-center"
+              >
                 <Lock size={14} /> Update Security Passphrase
               </Button>
             </div>
@@ -526,9 +557,12 @@ function Profile() {
 
             <div className="flex items-center justify-between p-3.5 sm:p-4 rounded-xl border border-border bg-background gap-3">
               <div>
-                <strong className="text-xs font-semibold block text-foreground">Two-Factor Authentication (2FA)</strong>
+                <strong className="text-xs font-semibold block text-foreground">
+                  Two-Factor Authentication (2FA)
+                </strong>
                 <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
-                  Require one-time verification codes when logging in from unrecognized browsers or mobile devices.
+                  Require one-time verification codes when logging in from unrecognized browsers or
+                  mobile devices.
                 </p>
               </div>
               <Switch checked={twoFactor} onCheckedChange={handleToggle2FA} className="shrink-0" />
@@ -536,7 +570,9 @@ function Profile() {
 
             <div className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 sm:p-4 rounded-xl border border-border bg-background gap-3">
               <div>
-                <strong className="text-xs font-semibold block text-foreground">Inactivity Session Timeout</strong>
+                <strong className="text-xs font-semibold block text-foreground">
+                  Inactivity Session Timeout
+                </strong>
                 <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
                   Automatically log out session if idle to protect shared family or kitchen tablets.
                 </p>
@@ -545,7 +581,7 @@ function Profile() {
                 <Button
                   type="button"
                   size="sm"
-                  variant={sessionTimeout === 30 ? 'default' : 'outline'}
+                  variant={sessionTimeout === 30 ? "default" : "outline"}
                   className="text-xs h-8 px-3 rounded-full"
                   onClick={() => handleSessionTimeoutChange(30)}
                 >
@@ -554,7 +590,7 @@ function Profile() {
                 <Button
                   type="button"
                   size="sm"
-                  variant={sessionTimeout === 60 ? 'default' : 'outline'}
+                  variant={sessionTimeout === 60 ? "default" : "outline"}
                   className="text-xs h-8 px-3 rounded-full"
                   onClick={() => handleSessionTimeoutChange(60)}
                 >
@@ -563,7 +599,7 @@ function Profile() {
                 <Button
                   type="button"
                   size="sm"
-                  variant={sessionTimeout === 120 ? 'default' : 'outline'}
+                  variant={sessionTimeout === 120 ? "default" : "outline"}
                   className="text-xs h-8 px-3 rounded-full"
                   onClick={() => handleSessionTimeoutChange(120)}
                 >
@@ -594,17 +630,16 @@ function Profile() {
       )}
 
       {/* TAB 3: Preferences Grid */}
-      {activeTab === 'preferences' && (
+      {activeTab === "preferences" && (
         <div className="space-y-4 sm:space-y-6">
           {/* Kitchen Atmosphere & Visual Environment */}
           <section className="bg-card border border-border p-4 sm:p-6 rounded-2xl shadow-sm">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 mb-2">
               <div>
-                <h3 className="text-base sm:text-lg font-serif mb-0.5">
-                  Kitchen Atmosphere
-                </h3>
+                <h3 className="text-base sm:text-lg font-serif mb-0.5">Kitchen Atmosphere</h3>
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  Toggle between Morning Sunshine (6 AM–12 PM), Afternoon & Evening (12 PM–7 PM), and Peaceful Night (7 PM–6 AM).
+                  Toggle between Morning Sunshine (6 AM–12 PM), Afternoon & Evening (12 PM–7 PM),
+                  and Peaceful Night (7 PM–6 AM).
                 </p>
               </div>
               <div className="shrink-0 w-full sm:w-auto flex justify-start sm:justify-end">
@@ -621,13 +656,13 @@ function Profile() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-              {cuisines.map(c => {
+              {cuisines.map((c) => {
                 const active = currentUser.favoriteCuisines.includes(c);
                 return (
                   <label
                     key={c}
                     className={`flex items-center justify-between p-2.5 sm:p-3 rounded-xl border cursor-pointer transition-all ${
-                      active ? 'border-clay bg-peach/40' : 'border-border bg-background'
+                      active ? "border-clay bg-peach/40" : "border-border bg-background"
                     }`}
                   >
                     <span className="text-xs font-medium">{c}</span>
@@ -640,19 +675,22 @@ function Profile() {
 
           {/* Dietary Patterns */}
           <section className="bg-card border border-border p-4 sm:p-6 rounded-2xl shadow-sm">
-            <h3 className="text-base sm:text-lg font-serif mb-0.5">Dietary Patterns & Restrictions</h3>
+            <h3 className="text-base sm:text-lg font-serif mb-0.5">
+              Dietary Patterns & Restrictions
+            </h3>
             <p className="text-xs text-muted-foreground mb-3 sm:mb-4">
-              Filter recipes according to plant-based, gluten-free, or high-protein lifestyle choices.
+              Filter recipes according to plant-based, gluten-free, or high-protein lifestyle
+              choices.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5">
-              {diets.map(d => {
+              {diets.map((d) => {
                 const active = currentUser.dietaryPreferences.includes(d);
                 return (
                   <label
                     key={d}
                     className={`flex items-center justify-between p-2.5 sm:p-3 rounded-xl border cursor-pointer transition-all ${
-                      active ? 'border-sage bg-secondary' : 'border-border bg-background'
+                      active ? "border-sage bg-secondary" : "border-border bg-background"
                     }`}
                   >
                     <span className="text-xs font-medium">{d}</span>
@@ -670,7 +708,8 @@ function Profile() {
                 Allergen & Ingredient Exclusions
               </h3>
               <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
-                Dishes containing these items will have their recommendation score lowered or flagged with a dietary caution.
+                Dishes containing these items will have their recommendation score lowered or
+                flagged with a dietary caution.
               </p>
             </div>
 
@@ -679,7 +718,7 @@ function Profile() {
                 <Input
                   placeholder="e.g. Peanuts, Shellfish, Cilantro…"
                   value={dislikedInput}
-                  onChange={e => setDislikedInput(e.target.value)}
+                  onChange={(e) => setDislikedInput(e.target.value)}
                   className="text-xs h-10 rounded-xl bg-background pr-3"
                 />
               </div>
@@ -698,7 +737,7 @@ function Profile() {
                 Quick-add common allergens:
               </span>
               <div className="flex flex-wrap gap-1.5">
-                {['Peanuts', 'Shellfish', 'Cilantro', 'Dairy', 'Gluten', 'Pork'].map(allergen => {
+                {["Peanuts", "Shellfish", "Cilantro", "Dairy", "Gluten", "Pork"].map((allergen) => {
                   const isAdded = currentUser.dislikedIngredients.includes(allergen);
                   return (
                     <button
@@ -715,8 +754,8 @@ function Profile() {
                       }}
                       className={`text-[11px] px-2.5 py-1 rounded-full border transition-all ${
                         isAdded
-                          ? 'opacity-40 border-border bg-secondary cursor-not-allowed line-through'
-                          : 'border-border/80 bg-background hover:bg-secondary text-foreground cursor-pointer active:scale-95'
+                          ? "opacity-40 border-border bg-secondary cursor-not-allowed line-through"
+                          : "border-border/80 bg-background hover:bg-secondary text-foreground cursor-pointer active:scale-95"
                       }`}
                     >
                       + {allergen}
@@ -728,7 +767,7 @@ function Profile() {
 
             {/* Active exclusion chips */}
             <div className="flex flex-wrap gap-2 pt-2 border-t border-border/50">
-              {currentUser.dislikedIngredients.map(item => (
+              {currentUser.dislikedIngredients.map((item) => (
                 <span
                   key={item}
                   className="bg-destructive/10 text-destructive text-xs px-3 py-1.5 rounded-full border border-destructive/25 inline-flex items-center gap-1.5 font-medium shadow-2xs"
@@ -764,21 +803,26 @@ function Profile() {
                 </h3>
               </div>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Personalize the culinary recommendation engine for specific medical or metabolic needs.
+                Personalize the culinary recommendation engine for specific medical or metabolic
+                needs.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-2">
-              {healthConditionsList.map(h => {
+              {healthConditionsList.map((h) => {
                 const active = currentUser.healthConditions.some(
-                  c => c.toLowerCase() === h.id.toLowerCase() || c.toLowerCase() === h.label.toLowerCase()
+                  (c) =>
+                    c.toLowerCase() === h.id.toLowerCase() ||
+                    c.toLowerCase() === h.label.toLowerCase(),
                 );
                 return (
                   <div
                     key={h.id}
                     onClick={() => toggleHealth(h.id)}
                     className={`p-3.5 sm:p-4 rounded-xl border cursor-pointer transition-all flex flex-col justify-between ${
-                      active ? 'border-sage bg-sage/10 shadow-sm ring-1 ring-sage/30' : 'border-border bg-background hover:border-border/80'
+                      active
+                        ? "border-sage bg-sage/10 shadow-sm ring-1 ring-sage/30"
+                        : "border-border bg-background hover:border-border/80"
                     }`}
                   >
                     <div className="mb-2">
@@ -789,7 +833,7 @@ function Profile() {
                         <Switch
                           checked={active}
                           onCheckedChange={() => toggleHealth(h.id)}
-                          onClick={e => e.stopPropagation()}
+                          onClick={(e) => e.stopPropagation()}
                           className="shrink-0"
                         />
                       </div>
@@ -804,12 +848,12 @@ function Profile() {
                     </div>
                     <div className="pt-2 border-t border-border/50 text-[10.5px] flex items-center justify-between gap-2">
                       <span className="text-muted-foreground inline-flex items-center gap-1.5">
-                        <span className={`w-1.5 h-1.5 rounded-full ${active ? 'bg-sage' : 'bg-muted-foreground/40'}`}></span>
-                        {active ? 'Protocol Active' : 'Protocol Standby'}
+                        <span
+                          className={`w-1.5 h-1.5 rounded-full ${active ? "bg-sage" : "bg-muted-foreground/40"}`}
+                        ></span>
+                        {active ? "Protocol Active" : "Protocol Standby"}
                       </span>
-                      <span className="font-semibold text-primary shrink-0">
-                        Adaptive Filter
-                      </span>
+                      <span className="font-semibold text-primary shrink-0">Adaptive Filter</span>
                     </div>
                   </div>
                 );
@@ -817,7 +861,9 @@ function Profile() {
             </div>
 
             <p className="text-[11px] text-muted-foreground mt-3.5 italic leading-relaxed">
-              *RecipeVault clinical note: Health suggestions are generated algorithmically using nutritional data, glycemic analysis, and fiber thresholds. Always consult your healthcare provider or registered dietitian for individualized medical meal planning.
+              *RecipeVault clinical note: Health suggestions are generated algorithmically using
+              nutritional data, glycemic analysis, and fiber thresholds. Always consult your
+              healthcare provider or registered dietitian for individualized medical meal planning.
             </p>
           </section>
         </div>

@@ -13,11 +13,11 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
-import { VaultProvider, useVault } from '@/components/vault-provider';
-import { VaultShell } from '@/components/vault-shell';
-import { WoodenLadleCursor } from '@/components/wooden-ladle-cursor';
-import { TooltipProvider } from '@/components/ui/tooltip';
-import { Toaster } from 'sonner';
+import { VaultProvider, useVault } from "@/components/vault-provider";
+import { VaultShell } from "@/components/vault-shell";
+import { WoodenLadleCursor } from "@/components/wooden-ladle-cursor";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import { Toaster } from "sonner";
 
 function NotFoundComponent() {
   return (
@@ -101,7 +101,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Nunito+Sans:ital,opsz,wght@0,6..12,300;0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -146,15 +149,15 @@ function RootShell({ children }: { children: ReactNode }) {
 }
 
 function RouteGate({ children }: { children: ReactNode }) {
-  const path = useRouterState({ select: s => s.location.pathname });
+  const path = useRouterState({ select: (s) => s.location.pathname });
   const router = useRouter();
   const { isAuthenticated } = useVault();
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
 
-    if (!isAuthenticated && path !== '/login') {
-      router.navigate({ to: '/login', replace: true });
+    if (!isAuthenticated && path !== "/login") {
+      router.navigate({ to: "/login", replace: true });
     }
   }, [isAuthenticated, path, router]);
 

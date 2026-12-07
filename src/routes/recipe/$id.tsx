@@ -1,5 +1,5 @@
-import { createFileRoute, Link, useNavigate } from '@tanstack/react-router';
-import { useState, useEffect, useMemo } from 'react';
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useState, useEffect, useMemo } from "react";
 import {
   Bookmark,
   Clock,
@@ -32,13 +32,13 @@ import {
   Coins,
   Receipt,
   PiggyBank,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { useVault } from '@/components/vault-provider';
-import { CookingModeModal } from '@/components/cooking-mode-modal';
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { useVault } from "@/components/vault-provider";
+import { CookingModeModal } from "@/components/cooking-mode-modal";
 import {
   scaledQuantity,
   masterIngredients,
@@ -48,26 +48,29 @@ import {
   type IngredientSubstitution,
   HEALTH_CONDITIONS,
   calculateRecipeCost,
-} from '@/lib/recipes';
-import { pageMeta } from '@/lib/metadata';
-import { toast } from 'sonner';
-import pasta from '@/assets/lemon-pasta.jpg';
+} from "@/lib/recipes";
+import { pageMeta } from "@/lib/metadata";
+import { toast } from "sonner";
+import pasta from "@/assets/lemon-pasta.jpg";
 
-export const Route = createFileRoute('/recipe/$id')({
+export const Route = createFileRoute("/recipe/$id")({
   component: RecipeDetail,
   head: ({ params }) =>
     pageMeta(
-      params.id.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '),
-      'Ingredients, serving scaling, step-by-step cooking mode, version history and nutrition.'
+      params.id
+        .split("-")
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" "),
+      "Ingredients, serving scaling, step-by-step cooking mode, version history and nutrition.",
     ),
 });
 
 const CONDITION_SHORT_NAMES: Record<string, string> = {
-  diabetes: 'Type 2 Diabetes',
-  pcos: 'PCOS',
-  hypertension: 'Hypertension',
-  gerd: 'GERD',
-  celiac: 'Celiac',
+  diabetes: "Type 2 Diabetes",
+  pcos: "PCOS",
+  hypertension: "Hypertension",
+  gerd: "GERD",
+  celiac: "Celiac",
 };
 
 function RecipeDetail() {
@@ -89,8 +92,8 @@ function RecipeDetail() {
   const recipe = items.find(
     (r) =>
       r.id === id ||
-      (id === 'lemon-ricotta-pasta' && r.id === 'lemon-herb-pasta') ||
-      (id === 'lemon-herb-pasta' && r.id === 'lemon-ricotta-pasta')
+      (id === "lemon-ricotta-pasta" && r.id === "lemon-herb-pasta") ||
+      (id === "lemon-herb-pasta" && r.id === "lemon-ricotta-pasta"),
   );
   const navigate = useNavigate();
 
@@ -110,11 +113,13 @@ function RecipeDetail() {
 
   // Review Form
   const [newRating, setNewRating] = useState(5);
-  const [newComment, setNewComment] = useState('');
+  const [newComment, setNewComment] = useState("");
 
   // Ingredient Substitution State
   const [activeSwaps, setActiveSwaps] = useState<Record<string, IngredientSubstitution>>({});
-  const [substitutionModalIngredient, setSubstitutionModalIngredient] = useState<string | null>(null);
+  const [substitutionModalIngredient, setSubstitutionModalIngredient] = useState<string | null>(
+    null,
+  );
 
   // Multi-Timer State
   type KitchenTimer = {
@@ -130,16 +135,18 @@ function RecipeDetail() {
 
   // Web Audio Synthetic Pleasant Kitchen Chime
   const playChime = () => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return;
       const ctx = new AudioCtx();
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 - E5 - G5 - C6
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 - E5 - G5 - C6
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        osc.type = 'sine';
+        osc.type = "sine";
         osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.12);
         gain.gain.setValueAtTime(0.18, ctx.currentTime + idx * 0.12);
         gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.12 + 0.85);
@@ -149,18 +156,18 @@ function RecipeDetail() {
         osc.stop(ctx.currentTime + idx * 0.12 + 0.9);
       });
     } catch (e) {
-      console.warn('Audio chime error', e);
+      console.warn("Audio chime error", e);
     }
   };
 
   // Timer Tick Hook
   useEffect(() => {
-    const hasRunning = timers.some(t => t.isRunning && t.remainingSeconds > 0);
+    const hasRunning = timers.some((t) => t.isRunning && t.remainingSeconds > 0);
     if (!hasRunning) return;
 
     const interval = setInterval(() => {
-      setTimers(prev =>
-        prev.map(t => {
+      setTimers((prev) =>
+        prev.map((t) => {
           if (!t.isRunning || t.remainingSeconds <= 0) return t;
           const nextSec = t.remainingSeconds - 1;
           if (nextSec === 0) {
@@ -171,7 +178,7 @@ function RecipeDetail() {
             return { ...t, remainingSeconds: 0, isRunning: false };
           }
           return { ...t, remainingSeconds: nextSec };
-        })
+        }),
       );
     }, 1000);
 
@@ -179,9 +186,9 @@ function RecipeDetail() {
   }, [timers]);
 
   const startOrAddTimer = (label: string, minutes: number, stepNumber?: number) => {
-    const existing = timers.find(t => t.stepNumber === stepNumber && stepNumber !== undefined);
+    const existing = timers.find((t) => t.stepNumber === stepNumber && stepNumber !== undefined);
     if (existing) {
-      setTimers(prev => prev.map(t => (t.id === existing.id ? { ...t, isRunning: true } : t)));
+      setTimers((prev) => prev.map((t) => (t.id === existing.id ? { ...t, isRunning: true } : t)));
       toast.info(`Resumed timer for Step ${stepNumber}`);
       return;
     }
@@ -193,19 +200,19 @@ function RecipeDetail() {
       isRunning: true,
       stepNumber,
     };
-    setTimers(prev => [...prev, newTimer]);
+    setTimers((prev) => [...prev, newTimer]);
     toast.success(`Started ${minutes}-minute timer: ${label}`);
   };
 
   const togglePauseTimer = (timerId: string) => {
-    setTimers(prev =>
-      prev.map(t => (t.id === timerId ? { ...t, isRunning: !t.isRunning } : t))
+    setTimers((prev) =>
+      prev.map((t) => (t.id === timerId ? { ...t, isRunning: !t.isRunning } : t)),
     );
   };
 
   const addOneMinute = (timerId: string) => {
-    setTimers(prev =>
-      prev.map(t =>
+    setTimers((prev) =>
+      prev.map((t) =>
         t.id === timerId
           ? {
               ...t,
@@ -213,25 +220,27 @@ function RecipeDetail() {
               remainingSeconds: t.remainingSeconds + 60,
               isRunning: true,
             }
-          : t
-      )
+          : t,
+      ),
     );
   };
 
   const resetTimer = (timerId: string) => {
-    setTimers(prev =>
-      prev.map(t => (t.id === timerId ? { ...t, remainingSeconds: t.totalSeconds, isRunning: false } : t))
+    setTimers((prev) =>
+      prev.map((t) =>
+        t.id === timerId ? { ...t, remainingSeconds: t.totalSeconds, isRunning: false } : t,
+      ),
     );
   };
 
   const removeTimer = (timerId: string) => {
-    setTimers(prev => prev.filter(t => t.id !== timerId));
+    setTimers((prev) => prev.filter((t) => t.id !== timerId));
   };
 
   const formatTimerDisplay = (seconds: number) => {
     const m = Math.floor(seconds / 60);
     const s = seconds % 60;
-    return `${m}:${s < 10 ? '0' : ''}${s}`;
+    return `${m}:${s < 10 ? "0" : ""}${s}`;
   };
 
   // Macro Deltas from Active Swaps
@@ -242,7 +251,7 @@ function RecipeDetail() {
     let fatDelta = 0;
     let fiberDelta = 0;
 
-    Object.values(activeSwaps).forEach(swap => {
+    Object.values(activeSwaps).forEach((swap) => {
       calorieDelta += swap.calorieDelta;
       proteinDelta += swap.proteinDelta;
       carbsDelta += swap.carbsDelta;
@@ -266,11 +275,14 @@ function RecipeDetail() {
   }, [recipe]);
 
   const userHealthMatches = useMemo(() => {
-    return healthEvals.filter(h =>
-      h.isMatch &&
-      currentUser.healthConditions?.some(
-        c => c.toLowerCase() === h.conditionId.toLowerCase() || c.toLowerCase() === h.label.toLowerCase()
-      )
+    return healthEvals.filter(
+      (h) =>
+        h.isMatch &&
+        currentUser.healthConditions?.some(
+          (c) =>
+            c.toLowerCase() === h.conditionId.toLowerCase() ||
+            c.toLowerCase() === h.label.toLowerCase(),
+        ),
     );
   }, [healthEvals, currentUser.healthConditions]);
 
@@ -288,7 +300,9 @@ function RecipeDetail() {
     return (
       <div className="standard-page text-center py-20">
         <h1 className="text-3xl font-serif mb-4">Recipe not found</h1>
-        <p className="text-muted-foreground mb-6">This recipe might have been moved or removed from the vault.</p>
+        <p className="text-muted-foreground mb-6">
+          This recipe might have been moved or removed from the vault.
+        </p>
         <Button asChild className="rounded-full">
           <Link to="/">Back to Discover</Link>
         </Button>
@@ -296,30 +310,30 @@ function RecipeDetail() {
     );
   }
 
-  const recipeVersions = versions.filter(v => v.recipeId === id);
-  const recipeReviews = reviews.filter(r => r.recipeId === id);
+  const recipeVersions = versions.filter((v) => v.recipeId === id);
+  const recipeReviews = reviews.filter((r) => r.recipeId === id);
   const isSaved = saved.includes(id);
 
   // Handle ingredient chip click
   const handleIngredientClick = (name: string) => {
     const found = masterIngredients.find(
-      i =>
+      (i) =>
         i.name.toLowerCase() === name.toLowerCase() ||
         name.toLowerCase().includes(i.name.toLowerCase()) ||
-        i.name.toLowerCase().includes(name.toLowerCase())
+        i.name.toLowerCase().includes(name.toLowerCase()),
     );
     if (found) {
       setSelectedIngredient(found);
     } else {
       setSelectedIngredient({
-        id: 'temp',
+        id: "temp",
         name,
-        aliases: 'Kitchen staple',
-        category: 'Pantry & Spices',
-        flavor: 'Natural culinary flavor',
-        substitute: 'Any closely matching ingredient in the same food family.',
-        storage: 'Store according to food safety guidelines in a cool, dry place or refrigerate.',
-        commonUses: 'Everyday home cooking.',
+        aliases: "Kitchen staple",
+        category: "Pantry & Spices",
+        flavor: "Natural culinary flavor",
+        substitute: "Any closely matching ingredient in the same food family.",
+        storage: "Store according to food safety guidelines in a cool, dry place or refrigerate.",
+        commonUses: "Everyday home cooking.",
         caloriesPer100g: 100,
         proteinPer100g: 2,
         carbsPer100g: 10,
@@ -332,28 +346,40 @@ function RecipeDetail() {
   const submitReview = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newComment.trim()) {
-      toast.error('Please share a few words about your cooking experience.');
+      toast.error("Please share a few words about your cooking experience.");
       return;
     }
     addReview(id, newRating, newComment.trim());
-    setNewComment('');
+    setNewComment("");
     setReviewOpen(false);
   };
 
   return (
     <div className="standard-page detail-page printable-recipe-card">
       {/* Breadcrumbs for Crisp Culinary Context */}
-      <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-xs text-muted-foreground mb-4 flex-wrap">
-        <Link to="/" className="hover:text-primary transition-colors font-medium shrink-0">Discover</Link>
+      <nav
+        aria-label="Breadcrumb"
+        className="flex items-center gap-1.5 text-xs text-muted-foreground mb-4 flex-wrap"
+      >
+        <Link to="/" className="hover:text-primary transition-colors font-medium shrink-0">
+          Discover
+        </Link>
         <span className="shrink-0">/</span>
         <span className="capitalize shrink-0">{recipe.category}</span>
         <span className="shrink-0">/</span>
-        <span className="text-foreground font-semibold truncate max-w-[140px] sm:max-w-xs">{recipe.title}</span>
+        <span className="text-foreground font-semibold truncate max-w-[140px] sm:max-w-xs">
+          {recipe.title}
+        </span>
       </nav>
 
       {/* Top Action Bar */}
       <div className="detail-actions flex items-center justify-between gap-2 mb-6 flex-wrap">
-        <Button asChild variant="outline" size="sm" className="rounded-full gap-1.5 text-xs sm:text-sm h-8 sm:h-9 px-2.5 sm:px-3.5 shrink-0">
+        <Button
+          asChild
+          variant="outline"
+          size="sm"
+          className="rounded-full gap-1.5 text-xs sm:text-sm h-8 sm:h-9 px-2.5 sm:px-3.5 shrink-0"
+        >
           <Link to="/">
             <ArrowLeft size={15} />
             <span className="hidden sm:inline">Back to Discover</span>
@@ -375,7 +401,13 @@ function RecipeDetail() {
             </Button>
           )}
 
-          <Button asChild variant="outline" size="icon" title="Edit recipe" className="rounded-full w-8 h-8 sm:w-9 sm:h-9">
+          <Button
+            asChild
+            variant="outline"
+            size="icon"
+            title="Edit recipe"
+            className="rounded-full w-8 h-8 sm:w-9 sm:h-9"
+          >
             <Link to="/create" search={{ edit: id }}>
               <Pencil size={14} />
             </Link>
@@ -411,12 +443,17 @@ function RecipeDetail() {
             onClick={async () => {
               try {
                 const text = `${recipe.title}\n${recipe.description}\n\nIngredients (${servings} servings):\n${recipe.ingredients
-                  .map(i => `• ${scaledQuantity(i.quantity, recipe.servings, servings)} ${i.unit} ${i.name}`)
-                  .join('\n')}\n\nDirections:\n${recipe.steps.map(s => `${s.stepNumber}. ${s.instruction}`).join('\n')}`;
+                  .map(
+                    (i) =>
+                      `• ${scaledQuantity(i.quantity, recipe.servings, servings)} ${i.unit} ${i.name}`,
+                  )
+                  .join(
+                    "\n",
+                  )}\n\nDirections:\n${recipe.steps.map((s) => `${s.stepNumber}. ${s.instruction}`).join("\n")}`;
                 await navigator.clipboard.writeText(text);
-                toast.success('Complete recipe formatted & copied to clipboard!');
+                toast.success("Complete recipe formatted & copied to clipboard!");
               } catch {
-                toast.error('Could not copy automatically. Please copy manually.');
+                toast.error("Could not copy automatically. Please copy manually.");
               }
             }}
           >
@@ -474,7 +511,7 @@ function RecipeDetail() {
         loading="eager"
         decoding="async"
         fetchPriority="high"
-        onError={e => {
+        onError={(e) => {
           (e.currentTarget as HTMLImageElement).src = pasta;
         }}
       />
@@ -486,8 +523,10 @@ function RecipeDetail() {
             <span>Origin:</span> <strong className="text-foreground">{recipe.source}</strong>
           </span>
           <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-card border border-border">
-            <span>By:</span>{' '}
-            <strong className="text-foreground">{recipe.createdBy === currentUser.id ? 'You' : recipe.createdBy}</strong>
+            <span>By:</span>{" "}
+            <strong className="text-foreground">
+              {recipe.createdBy === currentUser.id ? "You" : recipe.createdBy}
+            </strong>
           </span>
         </div>
 
@@ -506,14 +545,14 @@ function RecipeDetail() {
           <div className="order-2 grid grid-cols-2 sm:flex sm:items-center gap-2 w-full sm:w-auto">
             <Button
               variant="outline"
-              className={`rounded-full gap-1.5 text-xs h-10 px-3.5 w-full sm:w-auto cursor-pointer ${isSaved ? 'is-saved' : ''}`}
+              className={`rounded-full gap-1.5 text-xs h-10 px-3.5 w-full sm:w-auto cursor-pointer ${isSaved ? "is-saved" : ""}`}
               onClick={() => {
                 toggleSave(id);
-                toast.success(isSaved ? 'Removed from cookbook' : 'Tucked into your cookbook!');
+                toast.success(isSaved ? "Removed from cookbook" : "Tucked into your cookbook!");
               }}
             >
-              <Bookmark size={15} fill={isSaved ? 'currentColor' : 'none'} />
-              <span>{isSaved ? 'Saved' : 'Save Recipe'}</span>
+              <Bookmark size={15} fill={isSaved ? "currentColor" : "none"} />
+              <span>{isSaved ? "Saved" : "Save Recipe"}</span>
             </Button>
 
             <Button
@@ -533,7 +572,9 @@ function RecipeDetail() {
         <section>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 mb-4">
             <div>
-              <span className="eyebrow block text-primary font-bold text-[11px] tracking-wider">WHAT GOES IN</span>
+              <span className="eyebrow block text-primary font-bold text-[11px] tracking-wider">
+                WHAT GOES IN
+              </span>
               <h2 className="font-serif text-2xl font-bold text-foreground">Ingredients</h2>
             </div>
 
@@ -545,7 +586,7 @@ function RecipeDetail() {
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full cursor-pointer"
                 aria-label="Decrease servings"
                 disabled={servings <= 1}
-                onClick={() => setServings(s => s - 1)}
+                onClick={() => setServings((s) => s - 1)}
               >
                 <Minus size={13} />
               </Button>
@@ -558,7 +599,7 @@ function RecipeDetail() {
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-full cursor-pointer"
                 aria-label="Increase servings"
                 disabled={servings >= 24}
-                onClick={() => setServings(s => s + 1)}
+                onClick={() => setServings((s) => s + 1)}
               >
                 <Plus size={13} />
               </Button>
@@ -571,7 +612,9 @@ function RecipeDetail() {
               <div className="flex items-center gap-2">
                 <ArrowLeftRight size={14} className="text-primary shrink-0" />
                 <span>
-                  <strong>{Object.keys(activeSwaps).length} active ingredient substitution(s)</strong>
+                  <strong>
+                    {Object.keys(activeSwaps).length} active ingredient substitution(s)
+                  </strong>
                   <span className="text-[11px] text-muted-foreground block">
                     Macros and scaled recipe quantities adjusted dynamically.
                   </span>
@@ -583,7 +626,7 @@ function RecipeDetail() {
                 className="h-7 text-xs gap-1 text-primary hover:bg-primary/10"
                 onClick={() => {
                   setActiveSwaps({});
-                  toast.info('All ingredient substitutions cleared');
+                  toast.info("All ingredient substitutions cleared");
                 }}
               >
                 <Undo2 size={12} /> Reset to Original
@@ -593,11 +636,11 @@ function RecipeDetail() {
 
           {/* Ingredient Checkoff List */}
           <ul className="ingredient-list w-full space-y-1">
-            {recipe.ingredients.map(i => {
+            {recipe.ingredients.map((i) => {
               const isChecked = checkedIngredients.includes(i.name);
               const swap = activeSwaps[i.name];
               const availableSubstitutions = ingredientSubstitutions.filter(
-                s => s.originalIngredient.toLowerCase() === i.name.toLowerCase()
+                (s) => s.originalIngredient.toLowerCase() === i.name.toLowerCase(),
               );
               const displayQuantity = swap
                 ? scaledQuantity(i.quantity * swap.conversionRatio, recipe.servings, servings)
@@ -615,15 +658,22 @@ function RecipeDetail() {
                       type="checkbox"
                       checked={isChecked}
                       onChange={() =>
-                        setCheckedIngredients(prev =>
-                          prev.includes(i.name) ? prev.filter(x => x !== i.name) : [...prev, i.name]
+                        setCheckedIngredients((prev) =>
+                          prev.includes(i.name)
+                            ? prev.filter((x) => x !== i.name)
+                            : [...prev, i.name],
                         )
                       }
                       className="w-4.5 h-4.5 accent-primary cursor-pointer rounded shrink-0 m-0"
                     />
-                    <div className={`flex-1 min-w-0 ${isChecked ? 'line-through text-muted-foreground' : ''}`}>
+                    <div
+                      className={`flex-1 min-w-0 ${isChecked ? "line-through text-muted-foreground" : ""}`}
+                    >
                       <span className="text-sm">
-                        <strong data-testid={`quantity-${i.name}`} className="tabular mr-1.5 font-semibold text-foreground">
+                        <strong
+                          data-testid={`quantity-${i.name}`}
+                          className="tabular mr-1.5 font-semibold text-foreground"
+                        >
                           {displayQuantity} {displayUnit}
                         </strong>
                         <span className="font-medium text-foreground">{displayName}</span>
@@ -645,14 +695,14 @@ function RecipeDetail() {
                     {availableSubstitutions.length > 0 && (
                       <Button
                         type="button"
-                        variant={swap ? 'secondary' : 'outline'}
+                        variant={swap ? "secondary" : "outline"}
                         size="sm"
                         className="h-7 text-[11px] rounded-full px-2.5 gap-1"
                         onClick={() => setSubstitutionModalIngredient(i.name)}
                         title={`Explore healthy substitutes for ${i.name}`}
                       >
                         <ArrowLeftRight size={11} />
-                        {swap ? 'Change Swap' : 'Swap'}
+                        {swap ? "Change Swap" : "Swap"}
                       </Button>
                     )}
 
@@ -674,7 +724,9 @@ function RecipeDetail() {
           <div className="mt-8">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-1 mb-3">
               <div>
-                <span className="eyebrow block text-primary font-bold text-[11px] tracking-wider">A LITTLE NOURISHMENT</span>
+                <span className="eyebrow block text-primary font-bold text-[11px] tracking-wider">
+                  A LITTLE NOURISHMENT
+                </span>
                 <h3 className="font-serif text-xl font-bold text-foreground">Nutritional Values</h3>
               </div>
               <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-wider">
@@ -685,55 +737,85 @@ function RecipeDetail() {
             <div className="nutrition-grid">
               <div className="nutrition-item">
                 <strong className="tabular font-serif font-bold text-lg sm:text-2xl text-foreground">
-                  {effectiveCalories}<small>kcal</small>
+                  {effectiveCalories}
+                  <small>kcal</small>
                 </strong>
-                <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mt-0.5">Energy</span>
+                <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mt-0.5">
+                  Energy
+                </span>
                 {macroDeltas.calorieDelta !== 0 && (
-                  <span className={`text-[10px] font-bold ${macroDeltas.calorieDelta < 0 ? 'text-sage' : 'text-primary'}`}>
-                    {macroDeltas.calorieDelta > 0 ? `+${macroDeltas.calorieDelta}` : macroDeltas.calorieDelta} kcal
+                  <span
+                    className={`text-[10px] font-bold ${macroDeltas.calorieDelta < 0 ? "text-sage" : "text-primary"}`}
+                  >
+                    {macroDeltas.calorieDelta > 0
+                      ? `+${macroDeltas.calorieDelta}`
+                      : macroDeltas.calorieDelta}{" "}
+                    kcal
                   </span>
                 )}
               </div>
               <div className="nutrition-divider" />
               <div className="nutrition-item">
                 <strong className="tabular font-serif font-bold text-lg sm:text-2xl text-foreground">
-                  {effectiveProtein}<small>g</small>
+                  {effectiveProtein}
+                  <small>g</small>
                 </strong>
-                <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mt-0.5">Protein</span>
+                <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mt-0.5">
+                  Protein
+                </span>
                 {macroDeltas.proteinDelta !== 0 && (
-                  <span className={`text-[10px] font-bold ${macroDeltas.proteinDelta > 0 ? 'text-sage' : 'text-primary'}`}>
-                    {macroDeltas.proteinDelta > 0 ? `+${macroDeltas.proteinDelta}g` : `${macroDeltas.proteinDelta}g`}
+                  <span
+                    className={`text-[10px] font-bold ${macroDeltas.proteinDelta > 0 ? "text-sage" : "text-primary"}`}
+                  >
+                    {macroDeltas.proteinDelta > 0
+                      ? `+${macroDeltas.proteinDelta}g`
+                      : `${macroDeltas.proteinDelta}g`}
                   </span>
                 )}
               </div>
               <div className="nutrition-divider" />
               <div className="nutrition-item">
                 <strong className="tabular font-serif font-bold text-lg sm:text-2xl text-foreground">
-                  {effectiveCarbs}<small>g</small>
+                  {effectiveCarbs}
+                  <small>g</small>
                 </strong>
-                <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mt-0.5">Carbs</span>
+                <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mt-0.5">
+                  Carbs
+                </span>
                 {macroDeltas.carbsDelta !== 0 && (
-                  <span className={`text-[10px] font-bold ${macroDeltas.carbsDelta < 0 ? 'text-sage' : 'text-primary'}`}>
-                    {macroDeltas.carbsDelta > 0 ? `+${macroDeltas.carbsDelta}g` : `${macroDeltas.carbsDelta}g`}
+                  <span
+                    className={`text-[10px] font-bold ${macroDeltas.carbsDelta < 0 ? "text-sage" : "text-primary"}`}
+                  >
+                    {macroDeltas.carbsDelta > 0
+                      ? `+${macroDeltas.carbsDelta}g`
+                      : `${macroDeltas.carbsDelta}g`}
                   </span>
                 )}
               </div>
               <div className="nutrition-divider" />
               <div className="nutrition-item">
                 <strong className="tabular font-serif font-bold text-lg sm:text-2xl text-foreground">
-                  {effectiveFat}<small>g</small>
+                  {effectiveFat}
+                  <small>g</small>
                 </strong>
-                <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mt-0.5">Fat</span>
+                <span className="text-xs uppercase tracking-wider font-semibold text-muted-foreground mt-0.5">
+                  Fat
+                </span>
                 {macroDeltas.fatDelta !== 0 && (
-                  <span className={`text-[10px] font-bold ${macroDeltas.fatDelta < 0 ? 'text-sage' : 'text-primary'}`}>
-                    {macroDeltas.fatDelta > 0 ? `+${macroDeltas.fatDelta}g` : `${macroDeltas.fatDelta}g`}
+                  <span
+                    className={`text-[10px] font-bold ${macroDeltas.fatDelta < 0 ? "text-sage" : "text-primary"}`}
+                  >
+                    {macroDeltas.fatDelta > 0
+                      ? `+${macroDeltas.fatDelta}g`
+                      : `${macroDeltas.fatDelta}g`}
                   </span>
                 )}
               </div>
             </div>
 
             <p className="text-xs text-muted-foreground mt-3 leading-relaxed">
-              *Informational culinary estimates adjusted for active ingredient swaps. Not intended as medical diagnosis.
+              *Informational culinary estimates adjusted for active ingredient swaps. Not intended
+              as medical diagnosis.
             </p>
           </div>
 
@@ -757,7 +839,8 @@ function RecipeDetail() {
                 <div className="flex items-center gap-2">
                   <HeartPulse size={16} className="text-sage" />
                   <span className="text-xs font-bold text-sage">
-                    Direct Alignment with Your Health Profile ({userHealthMatches.map(m => m.badge).join(', ')})
+                    Direct Alignment with Your Health Profile (
+                    {userHealthMatches.map((m) => m.badge).join(", ")})
                   </span>
                 </div>
                 <p className="text-xs text-foreground/90 leading-relaxed">
@@ -765,7 +848,10 @@ function RecipeDetail() {
                 </p>
                 <div className="flex flex-wrap gap-1.5 pt-1">
                   {userHealthMatches[0].highlights.map((h, idx) => (
-                    <span key={idx} className="text-[10px] font-semibold bg-card text-foreground px-2 py-0.5 rounded-md border border-sage/20">
+                    <span
+                      key={idx}
+                      className="text-[10px] font-semibold bg-card text-foreground px-2 py-0.5 rounded-md border border-sage/20"
+                    >
                       ✓ {h}
                     </span>
                   ))}
@@ -774,7 +860,8 @@ function RecipeDetail() {
             ) : currentUser.healthConditions?.length > 0 ? (
               <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3 text-xs text-amber-900 dark:text-amber-200">
                 <span className="font-semibold block mb-0.5">Note for your wellness profile:</span>
-                This dish provides wholesome nutrients. You can use the ingredient swapper above to tailor it even further for your metabolic needs.
+                This dish provides wholesome nutrients. You can use the ingredient swapper above to
+                tailor it even further for your metabolic needs.
               </div>
             ) : null}
 
@@ -793,17 +880,19 @@ function RecipeDetail() {
                       key={evalItem.conditionId}
                       title={evalItem.label}
                       className={`px-3 py-2.5 rounded-xl border flex items-center justify-between gap-2.5 transition-colors ${
-                        index === healthEvals.length - 1 && healthEvals.length % 2 !== 0 ? 'sm:col-span-2' : ''
+                        index === healthEvals.length - 1 && healthEvals.length % 2 !== 0
+                          ? "sm:col-span-2"
+                          : ""
                       } ${
                         evalItem.isMatch
-                          ? 'bg-secondary/40 border-border hover:bg-secondary/60'
-                          : 'bg-muted/30 border-border/60 opacity-80'
+                          ? "bg-secondary/40 border-border hover:bg-secondary/60"
+                          : "bg-muted/30 border-border/60 opacity-80"
                       }`}
                     >
                       <div className="flex items-center gap-2 min-w-0">
                         <span
                           className={`w-2 h-2 rounded-full shrink-0 ${
-                            evalItem.isMatch ? 'bg-sage' : 'bg-amber-500'
+                            evalItem.isMatch ? "bg-sage" : "bg-amber-500"
                           }`}
                         />
                         <span className="font-semibold text-xs text-foreground truncate">
@@ -813,11 +902,11 @@ function RecipeDetail() {
                       <span
                         className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 border tabular ${
                           evalItem.isMatch
-                            ? 'bg-sage/15 text-sage border-sage/30'
-                            : 'bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30'
+                            ? "bg-sage/15 text-sage border-sage/30"
+                            : "bg-amber-500/15 text-amber-700 dark:text-amber-300 border-amber-500/30"
                         }`}
                       >
-                        {evalItem.isMatch ? '✓ Suitable' : 'Caution'}
+                        {evalItem.isMatch ? "✓ Suitable" : "Caution"}
                       </span>
                     </div>
                   );
@@ -872,9 +961,7 @@ function RecipeDetail() {
 
               {/* Itemized pricing details */}
               <div className="mt-4 pt-3 border-t border-border/50 text-[11px] text-muted-foreground flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
-                <span>
-                  {costData.ingredientCosts.length} itemized kitchen staples
-                </span>
+                <span>{costData.ingredientCosts.length} itemized kitchen staples</span>
                 <span className="font-semibold text-foreground">
                   Est. batch saving: ${(costData.restaurantEquivalent - scaledBatchCost).toFixed(2)}
                 </span>
@@ -887,7 +974,9 @@ function RecipeDetail() {
         <section>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3 mb-4">
             <div>
-              <span className="eyebrow block text-primary font-bold text-[11px] tracking-wider">THE METHOD</span>
+              <span className="eyebrow block text-primary font-bold text-[11px] tracking-wider">
+                THE METHOD
+              </span>
               <h2 className="font-serif text-2xl font-bold text-foreground">Step-by-step Guide</h2>
             </div>
             <span className="text-xs font-semibold text-muted-foreground tabular bg-secondary px-2.5 py-1 rounded-full border border-border self-start sm:self-auto shrink-0">
@@ -898,15 +987,15 @@ function RecipeDetail() {
           <div className="space-y-3.5">
             {recipe.steps.map((step, index) => {
               const isDone = doneSteps.includes(index);
-              const stepTimer = timers.find(t => t.stepNumber === step.stepNumber);
+              const stepTimer = timers.find((t) => t.stepNumber === step.stepNumber);
 
               return (
                 <div
                   key={step.stepNumber}
-                  className={`method-step ${isDone ? 'step-done' : ''}`}
+                  className={`method-step ${isDone ? "step-done" : ""}`}
                   onClick={() =>
-                    setDoneSteps(prev =>
-                      prev.includes(index) ? prev.filter(x => x !== index) : [...prev, index]
+                    setDoneSteps((prev) =>
+                      prev.includes(index) ? prev.filter((x) => x !== index) : [...prev, index],
                     )
                   }
                 >
@@ -924,22 +1013,32 @@ function RecipeDetail() {
                     {step.durationMinutes && (
                       <div
                         className="mt-3 pt-2.5 border-t border-border/40 flex items-center justify-between gap-2 flex-wrap"
-                        onClick={e => e.stopPropagation()}
+                        onClick={(e) => e.stopPropagation()}
                       >
                         <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground font-medium">
-                          <Clock size={13} className="text-primary/80" /> Approx {step.durationMinutes} min
+                          <Clock size={13} className="text-primary/80" /> Approx{" "}
+                          {step.durationMinutes} min
                         </span>
 
                         {stepTimer ? (
                           <div className="flex items-center gap-1.5 bg-secondary/80 border border-sage/40 px-3 py-1 rounded-full text-xs shadow-2xs">
-                            <Timer size={13} className={stepTimer.isRunning ? 'text-sage animate-spin' : 'text-muted-foreground'} />
-                            <strong className="tabular text-foreground">{formatTimerDisplay(stepTimer.remainingSeconds)}</strong>
+                            <Timer
+                              size={13}
+                              className={
+                                stepTimer.isRunning
+                                  ? "text-sage animate-spin"
+                                  : "text-muted-foreground"
+                              }
+                            />
+                            <strong className="tabular text-foreground">
+                              {formatTimerDisplay(stepTimer.remainingSeconds)}
+                            </strong>
                             <button
                               type="button"
                               onClick={() => togglePauseTimer(stepTimer.id)}
                               className="text-[11px] text-primary hover:underline ml-1 font-semibold cursor-pointer"
                             >
-                              {stepTimer.isRunning ? 'Pause' : 'Resume'}
+                              {stepTimer.isRunning ? "Pause" : "Resume"}
                             </button>
                           </div>
                         ) : (
@@ -952,11 +1051,12 @@ function RecipeDetail() {
                               startOrAddTimer(
                                 `Step ${step.stepNumber}: ${step.instruction.slice(0, 24)}…`,
                                 step.durationMinutes || 5,
-                                step.stepNumber
+                                step.stepNumber,
                               )
                             }
                           >
-                            <Timer size={13} className="text-primary" /> Start {step.durationMinutes}m Timer
+                            <Timer size={13} className="text-primary" /> Start{" "}
+                            {step.durationMinutes}m Timer
                           </Button>
                         )}
                       </div>
@@ -981,9 +1081,15 @@ function RecipeDetail() {
           <div className="mt-12 pt-8 border-t border-border">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
               <div className="text-left">
-                <span className="eyebrow block text-primary font-bold text-[11px] tracking-wider mb-0.5">COMMUNITY KITCHEN</span>
-                <h3 className="font-serif text-xl font-bold text-foreground">Reviews & Feedback ({recipeReviews.length})</h3>
-                <p className="text-xs text-muted-foreground mt-0.5">Notes and ratings from home cooks who tested this recipe</p>
+                <span className="eyebrow block text-primary font-bold text-[11px] tracking-wider mb-0.5">
+                  COMMUNITY KITCHEN
+                </span>
+                <h3 className="font-serif text-xl font-bold text-foreground">
+                  Reviews & Feedback ({recipeReviews.length})
+                </h3>
+                <p className="text-xs text-muted-foreground mt-0.5">
+                  Notes and ratings from home cooks who tested this recipe
+                </p>
               </div>
               <Button
                 variant="outline"
@@ -997,7 +1103,7 @@ function RecipeDetail() {
             </div>
 
             <div className="space-y-3">
-              {recipeReviews.map(rev => (
+              {recipeReviews.map((rev) => (
                 <div key={rev.id} className="bg-card border border-border p-4 rounded-2xl">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
@@ -1076,12 +1182,13 @@ function RecipeDetail() {
 
             {recipe.steps[activeStepIndex]?.durationMinutes && (
               <div className="mt-6 flex flex-col items-center justify-center gap-3">
-                {timers.find(t => t.stepNumber === activeStepIndex + 1) ? (
+                {timers.find((t) => t.stepNumber === activeStepIndex + 1) ? (
                   <div className="flex items-center gap-3 bg-card border border-sage/50 px-5 py-2.5 rounded-full shadow-md">
                     <Timer size={20} className="text-sage animate-spin" />
                     <span className="text-xl font-bold font-mono tabular">
                       {formatTimerDisplay(
-                        timers.find(t => t.stepNumber === activeStepIndex + 1)?.remainingSeconds ?? 0
+                        timers.find((t) => t.stepNumber === activeStepIndex + 1)
+                          ?.remainingSeconds ?? 0,
                       )}
                     </span>
                     <Button
@@ -1090,20 +1197,20 @@ function RecipeDetail() {
                       className="rounded-full text-xs h-7 px-3"
                       onClick={() =>
                         togglePauseTimer(
-                          timers.find(t => t.stepNumber === activeStepIndex + 1)!.id
+                          timers.find((t) => t.stepNumber === activeStepIndex + 1)!.id,
                         )
                       }
                     >
-                      {timers.find(t => t.stepNumber === activeStepIndex + 1)?.isRunning ? 'Pause' : 'Resume'}
+                      {timers.find((t) => t.stepNumber === activeStepIndex + 1)?.isRunning
+                        ? "Pause"
+                        : "Resume"}
                     </Button>
                     <Button
                       size="sm"
                       variant="outline"
                       className="rounded-full text-xs h-7 px-2"
                       onClick={() =>
-                        addOneMinute(
-                          timers.find(t => t.stepNumber === activeStepIndex + 1)!.id
-                        )
+                        addOneMinute(timers.find((t) => t.stepNumber === activeStepIndex + 1)!.id)
                       }
                     >
                       +1m
@@ -1117,11 +1224,12 @@ function RecipeDetail() {
                       startOrAddTimer(
                         `Step ${activeStepIndex + 1}: ${recipe.steps[activeStepIndex]?.instruction.slice(0, 32)}…`,
                         recipe.steps[activeStepIndex]?.durationMinutes || 5,
-                        activeStepIndex + 1
+                        activeStepIndex + 1,
                       )
                     }
                   >
-                    <Timer size={15} /> Start {recipe.steps[activeStepIndex]?.durationMinutes}m Step Timer
+                    <Timer size={15} /> Start {recipe.steps[activeStepIndex]?.durationMinutes}m Step
+                    Timer
                   </Button>
                 )}
               </div>
@@ -1132,14 +1240,14 @@ function RecipeDetail() {
                 variant="outline"
                 className="rounded-full px-6"
                 disabled={activeStepIndex === 0}
-                onClick={() => setActiveStepIndex(p => p - 1)}
+                onClick={() => setActiveStepIndex((p) => p - 1)}
               >
                 Previous Step
               </Button>
               {activeStepIndex < recipe.steps.length - 1 ? (
                 <Button
                   className="rounded-full px-8 bg-primary text-primary-foreground shadow-md hover:bg-primary/90"
-                  onClick={() => setActiveStepIndex(p => p + 1)}
+                  onClick={() => setActiveStepIndex((p) => p + 1)}
                 >
                   Next Step
                 </Button>
@@ -1148,7 +1256,7 @@ function RecipeDetail() {
                   className="rounded-full px-8 bg-sage text-white"
                   onClick={() => {
                     setCookingMode(false);
-                    toast.success('Finished cooking! Enjoy your meal.');
+                    toast.success("Finished cooking! Enjoy your meal.");
                   }}
                 >
                   <CheckCircle2 size={16} className="mr-2 inline" /> Complete Recipe
@@ -1171,7 +1279,7 @@ function RecipeDetail() {
           </DialogDescription>
 
           <div className="space-y-3 mt-4 max-h-[60vh] overflow-y-auto">
-            {recipeVersions.map(ver => (
+            {recipeVersions.map((ver) => (
               <div key={ver.versionId} className="version-card">
                 <div className="flex items-center justify-between mb-1">
                   <span className="version-pill">Version {ver.versionNumber}.0</span>
@@ -1215,12 +1323,16 @@ function RecipeDetail() {
             </div>
 
             <div className="bg-secondary p-3 rounded-xl border border-border">
-              <strong className="text-primary block font-semibold mb-1">Tested Culinary Substitute:</strong>
+              <strong className="text-primary block font-semibold mb-1">
+                Tested Culinary Substitute:
+              </strong>
               <p className="text-espresso">{selectedIngredient?.substitute}</p>
             </div>
 
             <div>
-              <strong className="text-foreground block font-semibold mb-1">Freshness & Storage:</strong>
+              <strong className="text-foreground block font-semibold mb-1">
+                Freshness & Storage:
+              </strong>
               <p className="text-muted-foreground">{selectedIngredient?.storage}</p>
             </div>
           </div>
@@ -1247,7 +1359,7 @@ function RecipeDetail() {
             <div>
               <label className="text-xs font-semibold block mb-2">Rating</label>
               <div className="flex items-center gap-2">
-                {[1, 2, 3, 4, 5].map(star => (
+                {[1, 2, 3, 4, 5].map((star) => (
                   <button
                     key={star}
                     type="button"
@@ -1256,7 +1368,7 @@ function RecipeDetail() {
                   >
                     <Star
                       size={22}
-                      className={star <= newRating ? 'text-honey fill-honey' : 'text-border'}
+                      className={star <= newRating ? "text-honey fill-honey" : "text-border"}
                     />
                   </button>
                 ))}
@@ -1270,7 +1382,7 @@ function RecipeDetail() {
                 required
                 placeholder="Did you scale the servings? Any ingredient substitutes or cooking temperature tips?"
                 value={newComment}
-                onChange={e => setNewComment(e.target.value)}
+                onChange={(e) => setNewComment(e.target.value)}
                 rows={3}
               />
             </div>
@@ -1279,7 +1391,10 @@ function RecipeDetail() {
               <Button type="button" variant="ghost" onClick={() => setReviewOpen(false)}>
                 Cancel
               </Button>
-              <Button type="submit" className="rounded-full bg-primary text-primary-foreground shadow-xs">
+              <Button
+                type="submit"
+                className="rounded-full bg-primary text-primary-foreground shadow-xs"
+              >
                 Submit Review
               </Button>
             </div>
@@ -1293,7 +1408,7 @@ function RecipeDetail() {
           <DialogTitle>A Place on Your Kitchen Shelf</DialogTitle>
           <DialogDescription>Choose a collection for {recipe.title}.</DialogDescription>
           <div className="space-y-2 mt-3">
-            {collections.map(c => {
+            {collections.map((c) => {
               const inCollection = c.ids.includes(id);
               return (
                 <Button
@@ -1320,7 +1435,8 @@ function RecipeDetail() {
         <DialogContent>
           <DialogTitle>Delete this Recipe?</DialogTitle>
           <DialogDescription>
-            This permanently removes "{recipe.title}" from your cookbook, meal planner, and saved lists.
+            This permanently removes "{recipe.title}" from your cookbook, meal planner, and saved
+            lists.
           </DialogDescription>
           <div className="flex justify-end gap-2 mt-4">
             <Button variant="ghost" onClick={() => setDeleteOpen(false)}>
@@ -1331,7 +1447,7 @@ function RecipeDetail() {
               onClick={() => {
                 setDeleteOpen(false);
                 deleteRecipe(id);
-                navigate({ to: '/' });
+                navigate({ to: "/" });
               }}
             >
               Confirm Delete
@@ -1340,30 +1456,42 @@ function RecipeDetail() {
         </DialogContent>
       </Dialog>
       {/* INGREDIENT SUBSTITUTION MODAL */}
-      <Dialog open={Boolean(substitutionModalIngredient)} onOpenChange={() => setSubstitutionModalIngredient(null)}>
+      <Dialog
+        open={Boolean(substitutionModalIngredient)}
+        onOpenChange={() => setSubstitutionModalIngredient(null)}
+      >
         <DialogContent className="max-w-md">
           <DialogTitle className="text-xl font-serif flex items-center gap-2">
             <ArrowLeftRight size={18} className="text-primary" />
             Healthy Swaps for {substitutionModalIngredient}
           </DialogTitle>
           <DialogDescription className="text-xs text-muted-foreground">
-            Select a verified culinary substitution. Ingredient quantities and nutrition macros will recalculate dynamically.
+            Select a verified culinary substitution. Ingredient quantities and nutrition macros will
+            recalculate dynamically.
           </DialogDescription>
 
           <div className="space-y-3 mt-3">
             {ingredientSubstitutions
-              .filter(s => s.originalIngredient.toLowerCase() === substitutionModalIngredient?.toLowerCase())
-              .map(sub => {
-                const isCurrent = activeSwaps[sub.originalIngredient]?.substituteName === sub.substituteName;
+              .filter(
+                (s) =>
+                  s.originalIngredient.toLowerCase() === substitutionModalIngredient?.toLowerCase(),
+              )
+              .map((sub) => {
+                const isCurrent =
+                  activeSwaps[sub.originalIngredient]?.substituteName === sub.substituteName;
                 return (
                   <div
                     key={sub.substituteName}
                     className={`p-3.5 rounded-xl border text-xs transition-all flex flex-col gap-2 ${
-                      isCurrent ? 'border-primary bg-primary/10' : 'border-border bg-card hover:border-border/80'
+                      isCurrent
+                        ? "border-primary bg-primary/10"
+                        : "border-border bg-card hover:border-border/80"
                     }`}
                   >
                     <div className="flex items-center justify-between">
-                      <strong className="text-sm font-semibold text-foreground">{sub.substituteName}</strong>
+                      <strong className="text-sm font-semibold text-foreground">
+                        {sub.substituteName}
+                      </strong>
                       <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-secondary text-primary">
                         Ratio: {sub.conversionRatio}:1
                       </span>
@@ -1373,40 +1501,55 @@ function RecipeDetail() {
                     </p>
                     <div className="flex items-center justify-between pt-2 border-t border-border/50 text-[10px]">
                       <div className="flex items-center gap-2 tabular font-medium">
-                        <span className={sub.calorieDelta < 0 ? 'text-sage' : sub.calorieDelta > 0 ? 'text-primary' : 'text-muted-foreground'}>
+                        <span
+                          className={
+                            sub.calorieDelta < 0
+                              ? "text-sage"
+                              : sub.calorieDelta > 0
+                                ? "text-primary"
+                                : "text-muted-foreground"
+                          }
+                        >
                           {sub.calorieDelta > 0 ? `+${sub.calorieDelta}` : sub.calorieDelta} kcal
                         </span>
                         <span>·</span>
-                        <span className={sub.proteinDelta > 0 ? 'text-sage' : 'text-muted-foreground'}>
-                          {sub.proteinDelta > 0 ? `+${sub.proteinDelta}g` : `${sub.proteinDelta}g`} protein
+                        <span
+                          className={sub.proteinDelta > 0 ? "text-sage" : "text-muted-foreground"}
+                        >
+                          {sub.proteinDelta > 0 ? `+${sub.proteinDelta}g` : `${sub.proteinDelta}g`}{" "}
+                          protein
                         </span>
                         <span>·</span>
-                        <span className={sub.carbsDelta < 0 ? 'text-sage' : 'text-muted-foreground'}>
+                        <span
+                          className={sub.carbsDelta < 0 ? "text-sage" : "text-muted-foreground"}
+                        >
                           {sub.carbsDelta > 0 ? `+${sub.carbsDelta}g` : `${sub.carbsDelta}g`} carbs
                         </span>
                       </div>
                       <Button
                         size="sm"
-                        className={`rounded-full h-7 text-xs ${isCurrent ? 'bg-secondary text-foreground' : 'bg-primary text-primary-foreground'}`}
+                        className={`rounded-full h-7 text-xs ${isCurrent ? "bg-secondary text-foreground" : "bg-primary text-primary-foreground"}`}
                         onClick={() => {
                           if (isCurrent) {
-                            setActiveSwaps(prev => {
+                            setActiveSwaps((prev) => {
                               const next = { ...prev };
                               delete next[sub.originalIngredient];
                               return next;
                             });
                             toast.info(`Restored original ${sub.originalIngredient}`);
                           } else {
-                            setActiveSwaps(prev => ({
+                            setActiveSwaps((prev) => ({
                               ...prev,
                               [sub.originalIngredient]: sub,
                             }));
-                            toast.success(`Swapped ${sub.originalIngredient} with ${sub.substituteName}`);
+                            toast.success(
+                              `Swapped ${sub.originalIngredient} with ${sub.substituteName}`,
+                            );
                           }
                           setSubstitutionModalIngredient(null);
                         }}
                       >
-                        {isCurrent ? 'Remove Swap' : 'Apply Swap'}
+                        {isCurrent ? "Remove Swap" : "Apply Swap"}
                       </Button>
                     </div>
                   </div>
@@ -1438,17 +1581,17 @@ function RecipeDetail() {
           </div>
 
           <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
-            {timers.map(timer => {
+            {timers.map((timer) => {
               const isDone = timer.remainingSeconds === 0;
               return (
                 <div
                   key={timer.id}
                   className={`p-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 transition-all ${
                     isDone
-                      ? 'bg-primary/15 border-primary text-primary animate-bounce'
+                      ? "bg-primary/15 border-primary text-primary animate-bounce"
                       : timer.isRunning
-                      ? 'bg-secondary/60 border-sage/40'
-                      : 'bg-muted/40 border-border text-muted-foreground'
+                        ? "bg-secondary/60 border-sage/40"
+                        : "bg-muted/40 border-border text-muted-foreground"
                   }`}
                 >
                   <div className="flex-1 min-w-0">
@@ -1456,7 +1599,7 @@ function RecipeDetail() {
                       {timer.label}
                     </span>
                     <span className="tabular font-bold text-sm text-foreground">
-                      {isDone ? '🎉 Ready!' : formatTimerDisplay(timer.remainingSeconds)}
+                      {isDone ? "🎉 Ready!" : formatTimerDisplay(timer.remainingSeconds)}
                     </span>
                   </div>
 
@@ -1467,7 +1610,7 @@ function RecipeDetail() {
                         variant="ghost"
                         className="h-7 w-7 rounded-full"
                         onClick={() => togglePauseTimer(timer.id)}
-                        title={timer.isRunning ? 'Pause timer' : 'Resume timer'}
+                        title={timer.isRunning ? "Pause timer" : "Resume timer"}
                       >
                         {timer.isRunning ? <Pause size={13} /> : <Play size={13} />}
                       </Button>

@@ -1,5 +1,5 @@
-import fs from 'node:fs';
-import zlib from 'node:zlib';
+import fs from "node:fs";
+import zlib from "node:zlib";
 
 function createPng(width, height, getPixel) {
   // RGBA buffer with filter byte at start of each scanline
@@ -34,7 +34,7 @@ function createPng(width, height, getPixel) {
   function chunk(type, data) {
     const len = Buffer.alloc(4);
     len.writeUInt32BE(data.length, 0);
-    const typeBuf = Buffer.from(type, 'ascii');
+    const typeBuf = Buffer.from(type, "ascii");
     const crcBuf = Buffer.alloc(4);
     const crc = crc32(Buffer.concat([typeBuf, data]));
     crcBuf.writeUInt32BE(crc, 0);
@@ -57,9 +57,9 @@ function createPng(width, height, getPixel) {
 
   return Buffer.concat([
     sig,
-    chunk('IHDR', ihdrData),
-    chunk('IDAT', compressed),
-    chunk('IEND', Buffer.alloc(0))
+    chunk("IHDR", ihdrData),
+    chunk("IDAT", compressed),
+    chunk("IEND", Buffer.alloc(0)),
   ]);
 }
 
@@ -68,7 +68,7 @@ const size = 32;
 const pngBuf = createPng(size, size, (x, y) => {
   // rounded rectangle background
   const rCorner = 7;
-  const inBg = (x >= 1 && x <= 30 && y >= 1 && y <= 30);
+  const inBg = x >= 1 && x <= 30 && y >= 1 && y <= 30;
   const cx = x < 16 ? x - 7 : x - 24;
   const cy = y < 16 ? y - 7 : y - 24;
   const inCorner = (x < 7 || x > 24) && (y < 7 || y > 24);
@@ -83,7 +83,7 @@ const pngBuf = createPng(size, size, (x, y) => {
 
   // Chef Hat in Terracotta #C4633F (rgb: 196, 99, 63)
   // Base of hat
-  const inHatBase = (x >= 10 && x <= 21 && y >= 20 && y <= 23);
+  const inHatBase = x >= 10 && x <= 21 && y >= 20 && y <= 23;
   // Puffs of hat
   const dCenter = Math.hypot(x - 16, y - 13);
   const dLeft = Math.hypot(x - 11, y - 15);
@@ -101,7 +101,7 @@ const pngBuf = createPng(size, size, (x, y) => {
   return [250, 246, 240, 255]; // Warm cream
 });
 
-fs.writeFileSync('public/favicon.png', pngBuf);
+fs.writeFileSync("public/favicon.png", pngBuf);
 
 // Wrap PNG inside ICO container
 const icoHeader = Buffer.alloc(6);
@@ -112,14 +112,14 @@ icoHeader.writeUInt16LE(1, 4); // 1 image
 const icoDir = Buffer.alloc(16);
 icoDir[0] = 32; // width
 icoDir[1] = 32; // height
-icoDir[2] = 0;  // colors
-icoDir[3] = 0;  // reserved
-icoDir.writeUInt16LE(1, 4);  // color planes
+icoDir[2] = 0; // colors
+icoDir[3] = 0; // reserved
+icoDir.writeUInt16LE(1, 4); // color planes
 icoDir.writeUInt16LE(32, 6); // bpp
 icoDir.writeUInt32LE(pngBuf.length, 8); // size
 icoDir.writeUInt32LE(22, 12); // offset (6 + 16 = 22)
 
 const icoBuf = Buffer.concat([icoHeader, icoDir, pngBuf]);
-fs.writeFileSync('public/favicon.ico', icoBuf);
+fs.writeFileSync("public/favicon.ico", icoBuf);
 
-console.log('Generated RecipeVault favicon.png and favicon.ico successfully!');
+console.log("Generated RecipeVault favicon.png and favicon.ico successfully!");

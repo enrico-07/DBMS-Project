@@ -259,7 +259,7 @@ function mapDbRecipeToAppRecipe(dbRecipe: DbRecipeRow): Recipe {
     (r) =>
       r.id === dbRecipe.recipe_id ||
       (dbRecipe.recipe_id === "lemon-herb-pasta" && r.id === "lemon-ricotta-pasta") ||
-      (dbRecipe.recipe_id === "lemon-ricotta-pasta" && r.id === "lemon-herb-pasta")
+      (dbRecipe.recipe_id === "lemon-ricotta-pasta" && r.id === "lemon-herb-pasta"),
   );
   const resolvedImage =
     dbRecipe.image_url && dbRecipe.image_url.trim().length > 0
@@ -319,7 +319,8 @@ function mapDbRecipeToAppRecipe(dbRecipe: DbRecipeRow): Recipe {
               durationMinutes: s.duration_minutes || undefined,
               tip: s.culinary_tip || undefined,
             }))
-        : canonical?.steps || dbRecipe.snapshot_data?.steps || [
+        : canonical?.steps ||
+          dbRecipe.snapshot_data?.steps || [
             { stepNumber: 1, instruction: "Refer to recipe details for directions." },
           ],
   };
@@ -327,7 +328,15 @@ function mapDbRecipeToAppRecipe(dbRecipe: DbRecipeRow): Recipe {
 
 function mapAppRecipeToDbRow(recipe: Recipe, fallbackUserId: string = "user-eric") {
   const validCategories = ["Breakfast", "Lunch", "Dinner", "Desserts", "Baking", "Snacks"];
-  const validCuisines = ["Italian", "Mediterranean", "American", "Indian", "Japanese", "Mexican", "Other"];
+  const validCuisines = [
+    "Italian",
+    "Mediterranean",
+    "American",
+    "Indian",
+    "Japanese",
+    "Mexican",
+    "Other",
+  ];
   const validDifficulties = ["Easy", "Medium", "Advanced"];
   const validVisibilities = ["Public", "Private", "Unlisted"];
   const validStatuses = ["Published", "Draft"];
@@ -335,7 +344,9 @@ function mapAppRecipeToDbRow(recipe: Recipe, fallbackUserId: string = "user-eric
   const safeCategory = validCategories.includes(recipe.category) ? recipe.category : "Dinner";
   const safeCuisine = validCuisines.includes(recipe.cuisine) ? recipe.cuisine : "Italian";
   const safeDifficulty = validDifficulties.includes(recipe.difficulty) ? recipe.difficulty : "Easy";
-  const safeVisibility = validVisibilities.includes(recipe.visibility) ? recipe.visibility : "Public";
+  const safeVisibility = validVisibilities.includes(recipe.visibility)
+    ? recipe.visibility
+    : "Public";
   const safeStatus = validStatuses.includes(recipe.status) ? recipe.status : "Published";
 
   return {
@@ -488,8 +499,8 @@ export function VaultProvider({ children }: { children: ReactNode }) {
       if (stored) {
         const parsed: Recipe[] = JSON.parse(stored);
         if (Array.isArray(parsed) && parsed.length > 0) {
-          return parsed.map(recipe => {
-            const canonical = initialRecipes.find(r => r.id === recipe.id);
+          return parsed.map((recipe) => {
+            const canonical = initialRecipes.find((r) => r.id === recipe.id);
             const validImage =
               canonical?.image ||
               (recipe.image && recipe.image.trim().length > 0 ? recipe.image : pasta);
@@ -603,12 +614,12 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     const now = Date.now();
     return {
       "Fresh Basil": new Date(now - 2.5 * 86400000).toISOString(),
-      "Ricotta": new Date(now - 3.5 * 86400000).toISOString(),
-      "Tomatoes": new Date(now - 2 * 86400000).toISOString(),
+      Ricotta: new Date(now - 3.5 * 86400000).toISOString(),
+      Tomatoes: new Date(now - 2 * 86400000).toISOString(),
       "Artisan Pasta": new Date(now - 14 * 86400000).toISOString(),
       "Extra Virgin Olive Oil": new Date(now - 30 * 86400000).toISOString(),
-      "Garlic": new Date(now - 5 * 86400000).toISOString(),
-      "Lemon": new Date(now - 4 * 86400000).toISOString(),
+      Garlic: new Date(now - 5 * 86400000).toISOString(),
+      Lemon: new Date(now - 4 * 86400000).toISOString(),
     };
   });
 
@@ -738,9 +749,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
           setReviews(mappedReviews);
         }
 
-        const { data: dbCollections, error: colErr } = await supabase
-          .from("collections")
-          .select(`
+        const { data: dbCollections, error: colErr } = await supabase.from("collections").select(`
             collection_id,
             collection_name,
             description,
@@ -1100,18 +1109,21 @@ export function VaultProvider({ children }: { children: ReactNode }) {
 
     (async () => {
       try {
-        await supabase.from("users").upsert({
-          user_id: newUser.id,
-          username: newUser.email.split("@")[0],
-          email: newUser.email,
-          password_hash: "$2a$12$demo_hash",
-          full_name: newUser.name,
-          avatar: newUser.avatar,
-          role: newUser.role,
-          bio: newUser.bio,
-          cooking_skill: newUser.cookingSkill,
-          target_cook_time: newUser.targetCookTime,
-        }, { onConflict: "user_id" });
+        await supabase.from("users").upsert(
+          {
+            user_id: newUser.id,
+            username: newUser.email.split("@")[0],
+            email: newUser.email,
+            password_hash: "$2a$12$demo_hash",
+            full_name: newUser.name,
+            avatar: newUser.avatar,
+            role: newUser.role,
+            bio: newUser.bio,
+            cooking_skill: newUser.cookingSkill,
+            target_cook_time: newUser.targetCookTime,
+          },
+          { onConflict: "user_id" },
+        );
       } catch (err) {
         console.warn("Google user sync warning:", err);
       }
@@ -1141,7 +1153,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
     if (user) {
       if (newPassword) {
         setAllUsers((prev) =>
-          prev.map((u) => (u.id === user.id ? { ...u, password: newPassword } : u))
+          prev.map((u) => (u.id === user.id ? { ...u, password: newPassword } : u)),
         );
         setCurrentUserId(user.id);
         setIsAuthenticated(true);
@@ -1228,7 +1240,9 @@ export function VaultProvider({ children }: { children: ReactNode }) {
         await supabase.from("users").upsert(
           {
             user_id: activeUserId,
-            username: currentUser.email?.split("@")[0] || currentUser.name.toLowerCase().replace(/\s+/g, "_"),
+            username:
+              currentUser.email?.split("@")[0] ||
+              currentUser.name.toLowerCase().replace(/\s+/g, "_"),
             email: currentUser.email || `${activeUserId}@recipevault.local`,
             password_hash: "$2a$12$demo_hash",
             full_name: currentUser.name,
@@ -1288,7 +1302,10 @@ export function VaultProvider({ children }: { children: ReactNode }) {
             const resolvedId =
               ing.ingredientId ||
               matchedMaster?.id ||
-              `ing-${ing.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}`;
+              `ing-${ing.name
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .slice(0, 40)}`;
 
             if (matchedMaster) {
               await supabase.from("ingredients").upsert(
@@ -1296,15 +1313,21 @@ export function VaultProvider({ children }: { children: ReactNode }) {
                   ingredient_id: matchedMaster.id,
                   canonical_name: matchedMaster.name,
                   category: matchedMaster.category || "Pantry & Spices",
-                  flavor_profile: matchedMaster.flavorProfile || null,
-                  substitute_summary: matchedMaster.substitutes?.join(", ") || null,
+                  flavor_profile: matchedMaster.flavor || null,
+                  substitute_summary: matchedMaster.substitute || null,
                   storage_guidelines: matchedMaster.storage || null,
                   common_uses: matchedMaster.commonUses || null,
-                  calories_per_100g: Math.max(0, Math.round(Number(matchedMaster.nutritionPer100g?.calories) || 0)),
-                  protein_per_100g: Math.max(0, Math.round(Number(matchedMaster.nutritionPer100g?.protein) || 0)),
-                  carbs_per_100g: Math.max(0, Math.round(Number(matchedMaster.nutritionPer100g?.carbs) || 0)),
-                  fat_per_100g: Math.max(0, Math.round(Number(matchedMaster.nutritionPer100g?.fat) || 0)),
-                  fiber_per_100g: Math.max(0, Math.round(Number(matchedMaster.nutritionPer100g?.fiber) || 0)),
+                  calories_per_100g: Math.max(
+                    0,
+                    Math.round(Number(matchedMaster.caloriesPer100g) || 0),
+                  ),
+                  protein_per_100g: Math.max(
+                    0,
+                    Math.round(Number(matchedMaster.proteinPer100g) || 0),
+                  ),
+                  carbs_per_100g: Math.max(0, Math.round(Number(matchedMaster.carbsPer100g) || 0)),
+                  fat_per_100g: Math.max(0, Math.round(Number(matchedMaster.fatPer100g) || 0)),
+                  fiber_per_100g: Math.max(0, Math.round(Number(matchedMaster.fiberPer100g) || 0)),
                   glycemic_index: matchedMaster.glycemicIndex || "Low",
                   is_diabetic_friendly: matchedMaster.isDiabeticFriendly ?? true,
                   is_pcos_friendly: matchedMaster.isPcosFriendly ?? true,
@@ -1347,7 +1370,10 @@ export function VaultProvider({ children }: { children: ReactNode }) {
             const resolvedId =
               i.ingredientId ||
               matchedMaster?.id ||
-              `ing-${i.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").slice(0, 40)}`;
+              `ing-${i.name
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .slice(0, 40)}`;
             return {
               recipe_id: recipe.id,
               ingredient_id: resolvedId,
@@ -1371,9 +1397,7 @@ export function VaultProvider({ children }: { children: ReactNode }) {
 
       // 5. Sync recipe tags
       if (recipe.tags && recipe.tags.length > 0) {
-        const uniqueTags = Array.from(
-          new Set(recipe.tags.map((t) => t.trim()).filter(Boolean)),
-        );
+        const uniqueTags = Array.from(new Set(recipe.tags.map((t) => t.trim()).filter(Boolean)));
         if (uniqueTags.length > 0) {
           await supabase.from("recipe_tags").delete().eq("recipe_id", recipe.id);
           await supabase.from("recipe_tags").insert(
@@ -1404,10 +1428,11 @@ export function VaultProvider({ children }: { children: ReactNode }) {
       );
 
       return { success: true };
-    } catch (err: any) {
+    } catch (err: unknown) {
+      const message = err instanceof Error ? err.message : String(err);
       console.error("Recipe Vault sync error:", err);
-      toast.error(`Sync error: ${err.message || String(err)}`);
-      return { success: false, error: err.message || String(err) };
+      toast.error(`Sync error: ${message}`);
+      return { success: false, error: message };
     }
   };
 

@@ -9,7 +9,9 @@
 RecipeVault features an interactive 3-mode culinary atmosphere switcher accessible via the header, sidebar, and floating atmosphere bar:
 
 ### Mode 1: Morning Dawn & Sunshine (`data-theme="morning"`)
-*Philosophy: Crisp morning light streaming through clean kitchen windows, dew on garden herbs, golden citrus sunbeams.*
+
+_Philosophy: Crisp morning light streaming through clean kitchen windows, dew on garden herbs, golden citrus sunbeams._
+
 - **Morning Mist Background**: `#F4F8F6` — cool, bright, refreshing clean dawn air
 - **Porcelain White Card**: `#FFFFFF` — clean marble & porcelain surfaces
 - **Cool Ink**: `#1E282A` — sharp, high-legibility slate ink
@@ -19,7 +21,9 @@ RecipeVault features an interactive 3-mode culinary atmosphere switcher accessib
 - **Cool Dew Border**: `#DDE8E3`
 
 ### Mode 2: Afternoon & Sunset Pantry (`data-theme="sunset"`, Default)
-*Philosophy: Cozy golden hour in an artisan pantry, warm clay pots, dried herbs, amber honey.*
+
+_Philosophy: Cozy golden hour in an artisan pantry, warm clay pots, dried herbs, amber honey._
+
 - **Cream Base**: `#FAF6F0` — warm ivory page background
 - **Card White**: `#FFFDF9` — warm soft cards
 - **Espresso Ink**: `#2C231B` — roasted brown primary text
@@ -29,7 +33,9 @@ RecipeVault features an interactive 3-mode culinary atmosphere switcher accessib
 - **Linen Border**: `#E9DFD2` — soft woven divider
 
 ### Mode 3: Night & Restful Sleep (`data-theme="night"` / `.dark`)
-*Philosophy: Quiet midnight kitchen, soft moonlight on slate counters, anti-glare, peaceful and restful for tired eyes.*
+
+_Philosophy: Quiet midnight kitchen, soft moonlight on slate counters, anti-glare, peaceful and restful for tired eyes._
+
 - **Midnight Obsidian Slate**: `#0D121B` — deep cool resting background
 - **Twilight Counter Card**: `#151D29` — dark slate surface with no harsh contrast
 - **Moonlit Silver Text**: `#E3E9F2` — soft moonlight typography, zero glare

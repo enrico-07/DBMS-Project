@@ -30,12 +30,10 @@ import { pageMeta } from "@/lib/metadata";
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/login")({
-  validateSearch: (search: Record<string, unknown>): { mode?: "login" | "register" | "forgot" } => ({
-    mode:
-      search.mode === "register" || search.mode === "forgot" || search.mode === "login"
-        ? (search.mode as "login" | "register" | "forgot")
-        : undefined,
-  }),
+  validateSearch: (search: Record<string, unknown>): { mode?: "login" | "register" | "forgot" } =>
+    search["mode"] === "register" || search["mode"] === "forgot" || search["mode"] === "login"
+      ? { mode: search["mode"] }
+      : {},
   component: LoginPage,
   head: () =>
     pageMeta(
@@ -241,13 +239,14 @@ function LoginPage() {
   const targetRoute = lastVisitedRoute && lastVisitedRoute !== "/login" ? lastVisitedRoute : "/";
 
   // Auth Mode: 'login' | 'register' | 'forgot'
-  const [mode, setMode] = useState<"login" | "register" | "forgot">(
-    search.mode || "login",
-  );
+  const [mode, setMode] = useState<"login" | "register" | "forgot">(search.mode || "login");
 
   // Sync mode when URL search param changes
   useEffect(() => {
-    if (search.mode && (search.mode === "login" || search.mode === "register" || search.mode === "forgot")) {
+    if (
+      search.mode &&
+      (search.mode === "login" || search.mode === "register" || search.mode === "forgot")
+    ) {
       setMode(search.mode);
     }
   }, [search.mode]);
@@ -330,7 +329,7 @@ function LoginPage() {
       const ok = loginUser(email.trim(), password.trim());
       if (ok) {
         toast.success("Welcome back to your kitchen vault!");
-        navigate({ to: targetRoute as any });
+        navigate({ to: targetRoute });
       } else {
         const auto = registerUser(
           email.split("@")[0] ?? email.trim(),
@@ -338,7 +337,7 @@ function LoginPage() {
           password.trim(),
         );
         toast.success(`Welcome, Chef ${auto.name}! Your kitchen profile is active.`);
-        navigate({ to: targetRoute as any });
+        navigate({ to: targetRoute });
       }
     }, 400);
   };
@@ -377,7 +376,7 @@ function LoginPage() {
         avatar: name.trim().charAt(0).toUpperCase() || "C",
       });
       toast.success(`Account created! Welcome to RecipeVault, Chef ${newUser.name}.`);
-      navigate({ to: targetRoute as any });
+      navigate({ to: targetRoute });
     }, 450);
   };
 
@@ -449,7 +448,7 @@ function LoginPage() {
       const updated = resetPassword(email.trim(), newPassword.trim());
       if (updated) {
         handleRememberPersistence(email);
-        navigate({ to: targetRoute as any });
+        navigate({ to: targetRoute });
       }
     }, 450);
   };
@@ -855,7 +854,8 @@ function LoginPage() {
                 <form onSubmit={handleVerifyRecoveryCode} className="space-y-4">
                   <div className="p-3.5 bg-secondary/50 border border-border/70 rounded-xl space-y-1">
                     <span className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-                      <KeyRound size={13} className="text-clay" /> Step 2 of 3: Enter Verification Code
+                      <KeyRound size={13} className="text-clay" /> Step 2 of 3: Enter Verification
+                      Code
                     </span>
                     <p className="text-[11px] text-muted-foreground">
                       A 6-digit code was dispatched to <strong>{email}</strong>.
@@ -1022,7 +1022,7 @@ function LoginPage() {
                       onClick={() => {
                         switchUser(u.id);
                         toast.success(`Switched active cook to ${u.name}`);
-                        navigate({ to: targetRoute as any });
+                        navigate({ to: targetRoute });
                       }}
                     >
                       <div className="flex items-center gap-3 min-w-0">
@@ -1031,14 +1031,18 @@ function LoginPage() {
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className="text-xs font-bold text-foreground truncate">{u.name}</span>
+                            <span className="text-xs font-bold text-foreground truncate">
+                              {u.name}
+                            </span>
                             {isActive && (
                               <span className="text-[9.5px] font-semibold text-clay bg-clay/15 px-1.5 py-0.5 rounded-full shrink-0 flex items-center gap-1">
                                 <Check size={10} /> Active
                               </span>
                             )}
                           </div>
-                          <span className="text-[11px] text-muted-foreground block truncate">{u.role}</span>
+                          <span className="text-[11px] text-muted-foreground block truncate">
+                            {u.role}
+                          </span>
                         </div>
                       </div>
                       <div className="flex items-center gap-1 text-xs font-semibold text-clay shrink-0 pl-2">

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState } from "react";
 
 export function ChopstickCursor() {
   const [pos, setPos] = useState({ x: -100, y: -100 });
@@ -8,8 +8,8 @@ export function ChopstickCursor() {
 
   useEffect(() => {
     // Only enable if device supports hover/fine pointer (ignore touch mobile screens)
-    if (typeof window === 'undefined') return;
-    const mediaQuery = window.matchMedia('(pointer: fine)');
+    if (typeof window === "undefined") return;
+    const mediaQuery = window.matchMedia("(pointer: fine)");
     if (!mediaQuery.matches) return;
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -26,25 +26,25 @@ export function ChopstickCursor() {
       const target = e.target as HTMLElement | null;
       if (!target) return;
       const clickable = !!target.closest(
-        'a, button, [role="button"], input, select, textarea, [data-clickable], .cursor-pointer, .pantry-chip, .recipe-card, .collection-item, label, [role="radio"]'
+        'a, button, [role="button"], input, select, textarea, [data-clickable], .cursor-pointer, .pantry-chip, .recipe-card, .collection-item, label, [role="radio"]',
       );
       setIsHoveringClickable(clickable);
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
-    window.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('mouseenter', handleMouseEnter);
-    window.addEventListener('mouseover', handleOver, { passive: true });
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("mousedown", handleMouseDown);
+    window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("mouseenter", handleMouseEnter);
+    window.addEventListener("mouseover", handleOver, { passive: true });
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mousedown', handleMouseDown);
-      window.removeEventListener('mouseup', handleMouseUp);
-      window.removeEventListener('mouseleave', handleMouseLeave);
-      window.removeEventListener('mouseenter', handleMouseEnter);
-      window.removeEventListener('mouseover', handleOver);
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mousedown", handleMouseDown);
+      window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("mouseenter", handleMouseEnter);
+      window.removeEventListener("mouseover", handleOver);
     };
   }, [isVisible]);
 
@@ -74,7 +74,7 @@ export function ChopstickCursor() {
         xmlns="http://www.w3.org/2000/svg"
         style={{
           transform: `scale(${scale})`,
-          transition: 'transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+          transition: "transform 140ms cubic-bezier(0.34, 1.56, 0.64, 1)",
         }}
       >
         <defs>
@@ -102,7 +102,13 @@ export function ChopstickCursor() {
 
           {/* Soft drop shadow */}
           <filter id="chopstick-shadow" x="-20%" y="-20%" width="150%" height="150%">
-            <feDropShadow dx="1.5" dy="2" stdDeviation="1.8" floodColor="#2C231B" floodOpacity="0.32" />
+            <feDropShadow
+              dx="1.5"
+              dy="2"
+              stdDeviation="1.8"
+              floodColor="#2C231B"
+              floodOpacity="0.32"
+            />
           </filter>
         </defs>
 
@@ -111,9 +117,9 @@ export function ChopstickCursor() {
           {/* Pivot around tip at (16, 16) */}
           <g
             style={{
-              transformOrigin: '16px 16px',
+              transformOrigin: "16px 16px",
               transform: `rotate(${leftAngle}deg)`,
-              transition: 'transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+              transition: "transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1)",
             }}
           >
             {/* Tapered body: from fine tip (16,16) to wide rounded handle (46, 46) */}
@@ -124,8 +130,24 @@ export function ChopstickCursor() {
               strokeWidth="0.75"
             />
             {/* Artisan gold grip bands on handle */}
-            <line x1="37" y1="36" x2="41" y2="40" stroke="url(#gold-ferrule)" strokeWidth="1.6" strokeLinecap="round" />
-            <line x1="40" y1="39" x2="44" y2="43" stroke="url(#gold-ferrule)" strokeWidth="1.2" strokeLinecap="round" />
+            <line
+              x1="37"
+              y1="36"
+              x2="41"
+              y2="40"
+              stroke="url(#gold-ferrule)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <line
+              x1="40"
+              y1="39"
+              x2="44"
+              y2="43"
+              stroke="url(#gold-ferrule)"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
             {/* Fine natural bamboo tip */}
             <circle cx="16.5" cy="15.5" r="1.3" fill="#FFE8C2" stroke="#6C3E1B" strokeWidth="0.5" />
           </g>
@@ -134,9 +156,9 @@ export function ChopstickCursor() {
           {/* Pivot around tip at (16, 16) */}
           <g
             style={{
-              transformOrigin: '16px 16px',
+              transformOrigin: "16px 16px",
               transform: `rotate(${rightAngle}deg)`,
-              transition: 'transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+              transition: "transform 160ms cubic-bezier(0.34, 1.56, 0.64, 1)",
             }}
           >
             {/* Tapered body */}
@@ -147,8 +169,24 @@ export function ChopstickCursor() {
               strokeWidth="0.75"
             />
             {/* Artisan gold grip bands on handle */}
-            <line x1="39" y1="34" x2="44" y2="38" stroke="url(#gold-ferrule)" strokeWidth="1.6" strokeLinecap="round" />
-            <line x1="42.5" y1="37" x2="47" y2="41" stroke="url(#gold-ferrule)" strokeWidth="1.2" strokeLinecap="round" />
+            <line
+              x1="39"
+              y1="34"
+              x2="44"
+              y2="38"
+              stroke="url(#gold-ferrule)"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+            <line
+              x1="42.5"
+              y1="37"
+              x2="47"
+              y2="41"
+              stroke="url(#gold-ferrule)"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
             {/* Fine natural bamboo tip */}
             <circle cx="17.2" cy="14.8" r="1.3" fill="#FFE8C2" stroke="#553014" strokeWidth="0.5" />
           </g>

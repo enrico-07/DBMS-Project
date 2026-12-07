@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import {
   X,
   Play,
@@ -41,9 +41,19 @@ export function CookingModeModal({
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
-  const steps = recipe.steps.length > 0 ? recipe.steps : [
-    { stepNumber: 1, instruction: "Refer to directions in the recipe description.", durationMinutes: 10 }
-  ];
+  const steps = useMemo(
+    () =>
+      recipe.steps.length > 0
+        ? recipe.steps
+        : [
+            {
+              stepNumber: 1,
+              instruction: "Refer to directions in the recipe description.",
+              durationMinutes: 10,
+            },
+          ],
+    [recipe.steps],
+  );
 
   // Set timer when switching step if step has duration
   useEffect(() => {
@@ -270,7 +280,9 @@ export function CookingModeModal({
                   <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                     Recipe Ingredients
                   </h4>
-                  <span className="text-xs text-muted-foreground">{recipe.ingredients.length} items</span>
+                  <span className="text-xs text-muted-foreground">
+                    {recipe.ingredients.length} items
+                  </span>
                 </div>
                 <div className="max-h-80 overflow-y-auto space-y-2 pr-1">
                   {recipe.ingredients.map((ing, i) => (
@@ -313,8 +325,8 @@ export function CookingModeModal({
                     idx === currentStep
                       ? "w-6 bg-primary"
                       : completedSteps.includes(idx)
-                      ? "bg-sage"
-                      : "bg-muted hover:bg-muted-foreground/30"
+                        ? "bg-sage"
+                        : "bg-muted hover:bg-muted-foreground/30"
                   }`}
                   title={`Jump to step ${idx + 1}`}
                 />

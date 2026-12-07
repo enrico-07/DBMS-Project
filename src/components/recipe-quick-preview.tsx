@@ -91,7 +91,7 @@ export function RecipeQuickPreview({
             src={recipe.image || pasta}
             alt={recipe.title}
             className="w-full h-full object-cover"
-            onError={e => {
+            onError={(e) => {
               (e.currentTarget as HTMLImageElement).src = pasta;
             }}
           />
@@ -122,25 +122,33 @@ export function RecipeQuickPreview({
           {/* Quick Stats Bar */}
           <div className="grid grid-cols-4 gap-2 py-3 px-4 rounded-2xl bg-muted/40 border border-border/60 text-center">
             <div>
-              <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Total Time</span>
+              <span className="text-[10px] text-muted-foreground uppercase font-semibold block">
+                Total Time
+              </span>
               <span className="text-xs sm:text-sm font-bold text-foreground tabular flex items-center justify-center gap-1 mt-0.5">
                 <Clock size={12} className="text-clay" /> {recipe.time} min
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Calories</span>
+              <span className="text-[10px] text-muted-foreground uppercase font-semibold block">
+                Calories
+              </span>
               <span className="text-xs sm:text-sm font-bold text-foreground tabular flex items-center justify-center gap-1 mt-0.5">
                 <Flame size={12} className="text-amber-500" /> {recipe.calories} kcal
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Difficulty</span>
+              <span className="text-[10px] text-muted-foreground uppercase font-semibold block">
+                Difficulty
+              </span>
               <span className="text-xs sm:text-sm font-bold text-foreground mt-0.5 block">
                 {recipe.difficulty}
               </span>
             </div>
             <div>
-              <span className="text-[10px] text-muted-foreground uppercase font-semibold block">Rating</span>
+              <span className="text-[10px] text-muted-foreground uppercase font-semibold block">
+                Rating
+              </span>
               <span className="text-xs sm:text-sm font-bold text-foreground tabular flex items-center justify-center gap-1 mt-0.5">
                 <Star size={12} className="text-honey fill-honey" /> {recipe.rating}
               </span>
@@ -238,7 +246,9 @@ export function RecipeQuickPreview({
                   <select
                     className="w-full text-xs p-2 rounded-lg border border-border bg-background"
                     value={selectedMeal}
-                    onChange={(e) => setSelectedMeal(e.target.value as any)}
+                    onChange={(e) =>
+                      setSelectedMeal(e.target.value as "Breakfast" | "Lunch" | "Dinner")
+                    }
                   >
                     <option value="Breakfast">Breakfast</option>
                     <option value="Lunch">Lunch</option>
@@ -250,7 +260,11 @@ export function RecipeQuickPreview({
                 <Button variant="ghost" size="sm" onClick={() => setShowPlanMenu(false)}>
                   Cancel
                 </Button>
-                <Button size="sm" className="bg-clay text-white hover:bg-clay/90" onClick={handleAddToPlan}>
+                <Button
+                  size="sm"
+                  className="bg-clay text-white hover:bg-clay/90"
+                  onClick={handleAddToPlan}
+                >
                   Confirm Schedule
                 </Button>
               </div>

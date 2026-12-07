@@ -79,7 +79,7 @@ export function NotificationCenter() {
     markNotificationAsRead(n.id);
     if (n.link) {
       setOpen(false);
-      navigate({ to: n.link as any });
+      navigate({ to: n.link });
     }
   };
 
@@ -102,7 +102,10 @@ export function NotificationCenter() {
         </Button>
       </SheetTrigger>
 
-      <SheetContent side="right" className="w-full sm:max-w-md p-0 flex flex-col bg-card border-l border-border">
+      <SheetContent
+        side="right"
+        className="w-full sm:max-w-md p-0 flex flex-col bg-card border-l border-border"
+      >
         {/* Header */}
         <SheetHeader className="p-5 border-b border-border bg-card/60 backdrop-blur-sm">
           <div className="flex items-center justify-between">
@@ -110,7 +113,9 @@ export function NotificationCenter() {
               <div className="p-1.5 rounded-xl bg-primary/10 text-primary">
                 <Bell size={16} />
               </div>
-              <SheetTitle className="text-base font-serif font-semibold">Kitchen Activity</SheetTitle>
+              <SheetTitle className="text-base font-serif font-semibold">
+                Kitchen Activity
+              </SheetTitle>
               {unreadNotificationsCount > 0 && (
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-primary/15 text-primary">
                   {unreadNotificationsCount} new

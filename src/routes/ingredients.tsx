@@ -1,7 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Search, Sprout, ArrowUpRight, Check, ShoppingBag, Flame } from "lucide-react";
-import { masterIngredients, type IngredientMaster, getIngredientShelfLifeDays } from "@/lib/recipes";
+import {
+  masterIngredients,
+  type IngredientMaster,
+  getIngredientShelfLifeDays,
+} from "@/lib/recipes";
 import { EmptyState, PageHeading } from "@/components/recipe-card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -140,7 +144,10 @@ function Ingredients() {
               </div>
 
               <div className="pt-3 border-t border-border/70 flex items-center justify-between text-xs">
-                <span className="text-[11px] text-muted-foreground font-medium" suppressHydrationWarning>
+                <span
+                  className="text-[11px] text-muted-foreground font-medium"
+                  suppressHydrationWarning
+                >
                   In {recipesUsing.length} {recipesUsing.length === 1 ? "recipe" : "recipes"}
                 </span>
                 <Button

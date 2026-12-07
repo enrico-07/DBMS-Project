@@ -1,5 +1,5 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { createPortal } from 'react-dom';
+import React, { useEffect, useState, useRef } from "react";
+import { createPortal } from "react-dom";
 
 interface ClickBurst {
   id: number;
@@ -17,11 +17,11 @@ export function WoodenLadleCursor() {
   const isVisibleRef = useRef(false);
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
+    if (typeof window === "undefined") return;
     setMounted(true);
 
     // Only enable if device supports hover/fine pointer (ignore touch mobile screens)
-    const mediaQuery = window.matchMedia('(pointer: fine)');
+    const mediaQuery = window.matchMedia("(pointer: fine)");
     if (!mediaQuery.matches) return;
 
     let rAFId: number | null = null;
@@ -38,7 +38,7 @@ export function WoodenLadleCursor() {
       if (!isVisibleRef.current) {
         isVisibleRef.current = true;
         setIsVisible(true);
-        document.documentElement.classList.add('has-ladle-cursor');
+        document.documentElement.classList.add("has-ladle-cursor");
       }
 
       if (!rAFId) {
@@ -51,10 +51,10 @@ export function WoodenLadleCursor() {
 
       // Trigger tactile dynamic seasoning splash / ripple
       const burstId = Date.now();
-      setBursts(prev => [...prev.slice(-2), { id: burstId }]);
+      setBursts((prev) => [...prev.slice(-2), { id: burstId }]);
 
       window.setTimeout(() => {
-        setBursts(prev => prev.filter(b => b.id !== burstId));
+        setBursts((prev) => prev.filter((b) => b.id !== burstId));
       }, 420);
     };
 
@@ -66,14 +66,14 @@ export function WoodenLadleCursor() {
       setIsPressing(false);
       setIsVisible(false);
       isVisibleRef.current = false;
-      document.documentElement.classList.remove('has-ladle-cursor');
+      document.documentElement.classList.remove("has-ladle-cursor");
     };
 
     const handleMouseLeave = () => {
       setIsVisible(false);
       setIsPressing(false);
       isVisibleRef.current = false;
-      document.documentElement.classList.remove('has-ladle-cursor');
+      document.documentElement.classList.remove("has-ladle-cursor");
     };
 
     const handleMouseEnter = (e: MouseEvent) => {
@@ -83,35 +83,35 @@ export function WoodenLadleCursor() {
       }
       isVisibleRef.current = true;
       setIsVisible(true);
-      document.documentElement.classList.add('has-ladle-cursor');
+      document.documentElement.classList.add("has-ladle-cursor");
     };
 
     const handleOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
       const clickable = !!target.closest(
-        'a, button, [role="button"], input, select, textarea, [data-clickable], .cursor-pointer, .pantry-chip, .recipe-card, .collection-item, label, [role="radio"], [data-close-button], [data-button], [data-action], [data-sonner-toast] button'
+        'a, button, [role="button"], input, select, textarea, [data-clickable], .cursor-pointer, .pantry-chip, .recipe-card, .collection-item, label, [role="radio"], [data-close-button], [data-button], [data-action], [data-sonner-toast] button',
       );
-      setIsHoveringClickable(prev => (prev !== clickable ? clickable : prev));
+      setIsHoveringClickable((prev) => (prev !== clickable ? clickable : prev));
     };
 
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('mousedown', handleMouseDown);
-    window.addEventListener('mouseup', handleMouseUp);
-    window.addEventListener('mouseleave', handleMouseLeave);
-    window.addEventListener('mouseenter', handleMouseEnter);
-    window.addEventListener('mouseover', handleOver, { passive: true });
-    window.addEventListener('blur', handleWindowBlur);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
+    window.addEventListener("mousedown", handleMouseDown);
+    window.addEventListener("mouseup", handleMouseUp);
+    window.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("mouseenter", handleMouseEnter);
+    window.addEventListener("mouseover", handleOver, { passive: true });
+    window.addEventListener("blur", handleWindowBlur);
 
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mousedown', handleMouseDown);
-      window.removeEventListener('mouseup', handleMouseUp);
-      window.removeEventListener('mouseleave', handleMouseLeave);
-      window.removeEventListener('mouseenter', handleMouseEnter);
-      window.removeEventListener('mouseover', handleOver);
-      window.removeEventListener('blur', handleWindowBlur);
-      document.documentElement.classList.remove('has-ladle-cursor');
+      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener("mousedown", handleMouseDown);
+      window.removeEventListener("mouseup", handleMouseUp);
+      window.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("mouseenter", handleMouseEnter);
+      window.removeEventListener("mouseover", handleOver);
+      window.removeEventListener("blur", handleWindowBlur);
+      document.documentElement.classList.remove("has-ladle-cursor");
       if (rAFId) cancelAnimationFrame(rAFId);
     };
   }, []);
@@ -123,34 +123,46 @@ export function WoodenLadleCursor() {
   // - Clicking / Tap Strike: handle taps firmly down (+4deg, scale 0.90) right onto the screen surface, with the bowl staying locked on the exact click pixel!
   // - Release: snappy elastic rebound back to resting/hover.
   const transform = isPressing
-    ? 'rotate(4deg) scale(0.90)'
+    ? "rotate(4deg) scale(0.90)"
     : isHoveringClickable
-    ? 'rotate(-7deg) scale(1.04)'
-    : 'rotate(0deg) scale(1)';
+      ? "rotate(-7deg) scale(1.04)"
+      : "rotate(0deg) scale(1)";
 
-  if (!mounted || typeof document === 'undefined') {
+  if (!mounted || typeof document === "undefined") {
     return null;
   }
 
   const cursorOverlay = (
     <div
       ref={cursorNodeRef}
-      className={`wooden-ladle-cursor-overlay ${isPressing ? 'is-pressing' : ''} ${isHoveringClickable ? 'is-hovering' : ''}`}
+      className={`wooden-ladle-cursor-overlay ${isPressing ? "is-pressing" : ""} ${isHoveringClickable ? "is-hovering" : ""}`}
       aria-hidden="true"
       style={{
         opacity: isVisible ? 1 : 0,
-        pointerEvents: 'none',
+        pointerEvents: "none",
         zIndex: 2147483647,
       }}
     >
       {/* Animated Expanding Flavor Ripples on Click */}
-      {bursts.map(b => (
+      {bursts.map((b) => (
         <React.Fragment key={b.id}>
           <div className="ladle-click-ripple" />
-          <div className="ladle-click-spark" style={{ '--spark-x': '-12px', '--spark-y': '-10px' } as React.CSSProperties} />
-          <div className="ladle-click-spark" style={{ '--spark-x': '14px', '--spark-y': '-8px' } as React.CSSProperties} />
-          <div className="ladle-click-spark" style={{ '--spark-x': '10px', '--spark-y': '12px' } as React.CSSProperties} />
-          <div className="ladle-click-spark" style={{ '--spark-x': '-8px', '--spark-y': '11px' } as React.CSSProperties} />
+          <div
+            className="ladle-click-spark"
+            style={{ "--spark-x": "-12px", "--spark-y": "-10px" } as React.CSSProperties}
+          />
+          <div
+            className="ladle-click-spark"
+            style={{ "--spark-x": "14px", "--spark-y": "-8px" } as React.CSSProperties}
+          />
+          <div
+            className="ladle-click-spark"
+            style={{ "--spark-x": "10px", "--spark-y": "12px" } as React.CSSProperties}
+          />
+          <div
+            className="ladle-click-spark"
+            style={{ "--spark-x": "-8px", "--spark-y": "11px" } as React.CSSProperties}
+          />
         </React.Fragment>
       ))}
 
@@ -158,10 +170,10 @@ export function WoodenLadleCursor() {
         className="ladle-pivot-wrapper"
         style={{
           transform,
-          transformOrigin: '13px 14px',
+          transformOrigin: "13px 14px",
           transition: isPressing
-            ? 'transform 60ms cubic-bezier(0.1, 0.9, 0.2, 1)'
-            : 'transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1)',
+            ? "transform 60ms cubic-bezier(0.1, 0.9, 0.2, 1)"
+            : "transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1)",
         }}
       >
         <svg
@@ -212,8 +224,24 @@ export function WoodenLadleCursor() {
             />
 
             {/* Artisan Brass ferrule grip bands near pommel */}
-            <line x1="39" y1="38" x2="43.5" y2="42.5" stroke="url(#ladle-brass-ring)" strokeWidth="2.2" strokeLinecap="round" />
-            <line x1="42.5" y1="41.5" x2="45.5" y2="44.5" stroke="url(#ladle-brass-ring)" strokeWidth="1.2" strokeLinecap="round" />
+            <line
+              x1="39"
+              y1="38"
+              x2="43.5"
+              y2="42.5"
+              stroke="url(#ladle-brass-ring)"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <line
+              x1="42.5"
+              y1="41.5"
+              x2="45.5"
+              y2="44.5"
+              stroke="url(#ladle-brass-ring)"
+              strokeWidth="1.2"
+              strokeLinecap="round"
+            />
 
             {/* Hanging lanyard hole on handle pommel */}
             <circle cx="43.5" cy="46.5" r="1.3" fill="#261205" stroke="#81461B" strokeWidth="0.5" />

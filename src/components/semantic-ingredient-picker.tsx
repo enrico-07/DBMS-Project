@@ -1,19 +1,8 @@
-import { useState, useMemo } from 'react';
-import {
-  Check,
-  ChevronsUpDown,
-  Search,
-  Plus,
-  AlertTriangle,
-  HeartPulse,
-} from 'lucide-react';
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from '@/components/ui/popover';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
+import { useState, useMemo } from "react";
+import { Check, ChevronsUpDown, Search, Plus, AlertTriangle, HeartPulse } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
   DialogContent,
@@ -21,8 +10,8 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
 import {
   masterIngredients,
   type IngredientMaster,
@@ -31,7 +20,7 @@ import {
   type IngredientCategory,
   type AllergenType,
   findMasterIngredient,
-} from '@/lib/recipes';
+} from "@/lib/recipes";
 
 interface SemanticIngredientPickerProps {
   value: RecipeIngredient;
@@ -40,30 +29,30 @@ interface SemanticIngredientPickerProps {
   onAddNewCustomIngredient?: (newMaster: IngredientMaster) => void;
 }
 
-const CATEGORIES: ('All' | IngredientCategory)[] = [
-  'All',
-  'Baking',
-  'Dairy & Eggs',
-  'Pantry & Spices',
-  'Produce',
-  'Nuts & Seeds',
-  'Grains & Pasta',
-  'Legumes',
-  'Proteins',
-  'Condiments',
+const CATEGORIES: ("All" | IngredientCategory)[] = [
+  "All",
+  "Baking",
+  "Dairy & Eggs",
+  "Pantry & Spices",
+  "Produce",
+  "Nuts & Seeds",
+  "Grains & Pasta",
+  "Legumes",
+  "Proteins",
+  "Condiments",
 ];
 
 const PREPARATION_PRESETS: Record<string, string[]> = {
-  'ing-butter': ['melted', 'softened to room temp', 'cold and cubed', 'browned', 'clarified'],
-  'ing-chocolate': ['finely chopped', 'melted and cooled', 'rough chunks', 'grated'],
-  'ing-flour': ['sifted', 'spooned and leveled', 'toasted'],
-  'ing-sugar': ['sifted', 'packed', 'creamed with butter'],
-  'ing-eggs': ['room temperature', 'beaten', 'separated into whites & yolks'],
-  'ing-milk': ['warm (110°F)', 'scalded', 'room temperature', 'ice-cold'],
-  'ing-peanuts': ['finely ground', 'coarsely crushed', 'toasted'],
-  'ing-garlic': ['minced', 'thinly shaved', 'smashed', 'roasted whole'],
-  'ing-lemon': ['finely zested', 'freshly squeezed juice', 'wedges'],
-  'ing-tomatoes': ['crushed by hand', 'seeded & diced', 'roasted with skins on'],
+  "ing-butter": ["melted", "softened to room temp", "cold and cubed", "browned", "clarified"],
+  "ing-chocolate": ["finely chopped", "melted and cooled", "rough chunks", "grated"],
+  "ing-flour": ["sifted", "spooned and leveled", "toasted"],
+  "ing-sugar": ["sifted", "packed", "creamed with butter"],
+  "ing-eggs": ["room temperature", "beaten", "separated into whites & yolks"],
+  "ing-milk": ["warm (110°F)", "scalded", "room temperature", "ice-cold"],
+  "ing-peanuts": ["finely ground", "coarsely crushed", "toasted"],
+  "ing-garlic": ["minced", "thinly shaved", "smashed", "roasted whole"],
+  "ing-lemon": ["finely zested", "freshly squeezed juice", "wedges"],
+  "ing-tomatoes": ["crushed by hand", "seeded & diced", "roasted with skins on"],
 };
 
 export function SemanticIngredientPicker({
@@ -75,19 +64,19 @@ export function SemanticIngredientPicker({
   const [open, setOpen] = useState(false);
   const [varietyModalOpen, setVarietyModalOpen] = useState(false);
   const [customModalOpen, setCustomModalOpen] = useState(false);
-  const [search, setSearch] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState<'All' | IngredientCategory>('All');
+  const [search, setSearch] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState<"All" | IngredientCategory>("All");
 
   // Custom Ingredient Form state
-  const [customName, setCustomName] = useState('');
-  const [customCategory, setCustomCategory] = useState<IngredientCategory>('Baking');
+  const [customName, setCustomName] = useState("");
+  const [customCategory, setCustomCategory] = useState<IngredientCategory>("Baking");
   const [customAllergens, setCustomAllergens] = useState<AllergenType[]>([]);
   const [customDiabetic, setCustomDiabetic] = useState(true);
 
   // Identify currently matched master & variety
   const currentMaster = useMemo(
     () => findMasterIngredient(value, availableIngredients),
-    [value, availableIngredients]
+    [value, availableIngredients],
   );
 
   const currentVariety = useMemo(() => {
@@ -96,7 +85,7 @@ export function SemanticIngredientPicker({
       return currentMaster.varieties.find((v) => v.id === value.varietyId);
     }
     return currentMaster.varieties.find(
-      (v) => v.name.toLowerCase() === (value.name || '').toLowerCase()
+      (v) => v.name.toLowerCase() === (value.name || "").toLowerCase(),
     );
   }, [currentMaster, value.varietyId, value.name]);
 
@@ -104,7 +93,7 @@ export function SemanticIngredientPicker({
   const filteredList = useMemo(() => {
     const q = search.toLowerCase().trim();
     return availableIngredients.filter((ing) => {
-      if (selectedCategory !== 'All' && ing.category !== selectedCategory) {
+      if (selectedCategory !== "All" && ing.category !== selectedCategory) {
         return false;
       }
       if (!q) return true;
@@ -128,21 +117,21 @@ export function SemanticIngredientPicker({
   }, [availableIngredients, search, selectedCategory]);
 
   const handleSelectMaster = (master: IngredientMaster, variety?: IngredientVariety) => {
-    const chosenVariety = variety || (master.varieties && master.varieties.length > 0 ? master.varieties[0] : undefined);
+    const chosenVariety =
+      variety ||
+      (master.varieties && master.varieties.length > 0 ? master.varieties[0] : undefined);
     const chosenName = chosenVariety ? chosenVariety.name : master.name;
-    const defaultUnit = chosenVariety?.defaultUnit || 'g';
+    const defaultUnit = chosenVariety?.defaultUnit || "g";
 
     onChange({
       ...value,
       name: chosenName,
       ingredientId: master.id,
-      varietyId: chosenVariety?.id,
-      varietyName: chosenVariety?.name,
+      ...(chosenVariety?.id ? { varietyId: chosenVariety.id } : {}),
+      ...(chosenVariety?.name ? { varietyName: chosenVariety.name } : {}),
       unit: defaultUnit,
       // Default prep note if relevant
-      preparationState:
-        value.preparationState ||
-        (PREPARATION_PRESETS[master.id] ? PREPARATION_PRESETS[master.id][0] : ''),
+      preparationState: value.preparationState || (PREPARATION_PRESETS[master.id]?.[0] ?? ""),
     });
     setOpen(false);
   };
@@ -154,33 +143,33 @@ export function SemanticIngredientPicker({
       name: variety.name,
       varietyId: variety.id,
       varietyName: variety.name,
-      unit: variety.defaultUnit || value.unit || 'g',
+      unit: variety.defaultUnit || value.unit || "g",
     });
     setVarietyModalOpen(false);
   };
 
   const handleCreateCustom = () => {
     if (!customName.trim()) return;
-    const newId = `ing-${customName.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${Date.now().toString().slice(-4)}`;
+    const newId = `ing-${customName.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${Date.now().toString().slice(-4)}`;
     const newMaster: IngredientMaster = {
       id: newId,
       name: customName.trim(),
       aliases: customName.trim(),
       category: customCategory,
-      flavor: 'Custom culinary ingredient created for recipe formulation',
-      substitute: 'Culinary equivalent',
-      storage: 'Airtight container in cool dry pantry',
-      commonUses: 'Recipe vault preparations',
+      flavor: "Custom culinary ingredient created for recipe formulation",
+      substitute: "Culinary equivalent",
+      storage: "Airtight container in cool dry pantry",
+      commonUses: "Recipe vault preparations",
       caloriesPer100g: 150,
       proteinPer100g: 4,
       carbsPer100g: 20,
       fatPer100g: 3,
       fiberPer100g: 2,
-      glycemicIndex: customDiabetic ? 'Low' : 'High',
+      glycemicIndex: customDiabetic ? "Low" : "High",
       isDiabeticFriendly: customDiabetic,
       allergens: customAllergens,
-      isGlutenFree: !customAllergens.includes('Gluten'),
-      isVegan: !customAllergens.includes('Dairy') && !customAllergens.includes('Eggs'),
+      isGlutenFree: !customAllergens.includes("Gluten"),
+      isVegan: !customAllergens.includes("Dairy") && !customAllergens.includes("Eggs"),
       isVegetarian: true,
     };
 
@@ -190,7 +179,7 @@ export function SemanticIngredientPicker({
 
     handleSelectMaster(newMaster);
     setCustomModalOpen(false);
-    setCustomName('');
+    setCustomName("");
     setCustomAllergens([]);
   };
 
@@ -208,15 +197,21 @@ export function SemanticIngredientPicker({
             >
               <div className="flex items-center gap-2 truncate min-w-0">
                 <span className="font-medium text-foreground truncate">
-                  {value.name ? value.name : 'Select or search ingredient...'}
+                  {value.name ? value.name : "Select or search ingredient..."}
                 </span>
                 {currentVariety && (
-                  <Badge variant="outline" className="text-[10px] px-2 py-0 font-medium bg-primary/10 text-primary border-primary/30 shrink-0">
+                  <Badge
+                    variant="outline"
+                    className="text-[10px] px-2 py-0 font-medium bg-primary/10 text-primary border-primary/30 shrink-0"
+                  >
                     {currentVariety.name}
                   </Badge>
                 )}
                 {currentMaster?.category && !currentVariety && (
-                  <Badge variant="secondary" className="text-[10px] px-1.5 py-0 font-normal shrink-0 hidden sm:inline-flex">
+                  <Badge
+                    variant="secondary"
+                    className="text-[10px] px-1.5 py-0 font-normal shrink-0 hidden sm:inline-flex"
+                  >
                     {currentMaster.category}
                   </Badge>
                 )}
@@ -251,8 +246,8 @@ export function SemanticIngredientPicker({
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-3 py-1 rounded-full text-xs whitespace-nowrap transition-colors shrink-0 ${
                     selectedCategory === cat
-                      ? 'bg-primary text-primary-foreground font-medium shadow-xs'
-                      : 'bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground'
+                      ? "bg-primary text-primary-foreground font-medium shadow-xs"
+                      : "bg-muted text-muted-foreground hover:bg-accent hover:text-accent-foreground"
                   }`}
                 >
                   {cat}
@@ -293,7 +288,9 @@ export function SemanticIngredientPicker({
                         type="button"
                         onClick={() => handleSelectMaster(master)}
                         className={`w-full text-left px-2.5 py-1.5 rounded-lg flex items-center justify-between text-xs transition-colors hover:bg-accent/60 ${
-                          isParentSelected ? 'bg-primary/10 font-semibold text-primary' : 'text-foreground'
+                          isParentSelected
+                            ? "bg-primary/10 font-semibold text-primary"
+                            : "text-foreground"
                         }`}
                       >
                         <div className="flex flex-col">
@@ -314,7 +311,7 @@ export function SemanticIngredientPicker({
                           {master.allergens && master.allergens.length > 0 && (
                             <span
                               className="text-[10px] bg-amber-500/10 text-amber-600 dark:text-amber-400 px-1 py-0.5 rounded"
-                              title={`Contains ${master.allergens.join(', ')}`}
+                              title={`Contains ${master.allergens.join(", ")}`}
                             >
                               ⚠️ {master.allergens[0]}
                             </span>
@@ -342,8 +339,8 @@ export function SemanticIngredientPicker({
                                   }}
                                   className={`text-[10px] px-2 py-0.5 rounded-md border transition-colors flex items-center gap-1 ${
                                     isVarietyActive
-                                      ? 'bg-primary text-primary-foreground border-primary font-medium'
-                                      : 'bg-background hover:bg-accent border-border text-foreground'
+                                      ? "bg-primary text-primary-foreground border-primary font-medium"
+                                      : "bg-background hover:bg-accent border-border text-foreground"
                                   }`}
                                   title={variety.culinaryRole}
                                 >
@@ -387,7 +384,7 @@ export function SemanticIngredientPicker({
           {currentMaster.allergens && currentMaster.allergens.length > 0 && (
             <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400 bg-amber-500/10 px-1.5 py-0.5 rounded-full font-medium">
               <AlertTriangle size={10} />
-              Contains: {currentMaster.allergens.join(', ')}
+              Contains: {currentMaster.allergens.join(", ")}
             </span>
           )}
 
@@ -408,15 +405,15 @@ export function SemanticIngredientPicker({
           {PREPARATION_PRESETS[currentMaster.id] && (
             <div className="flex items-center gap-1 overflow-x-auto no-scrollbar">
               <span className="text-muted-foreground/70">Prep:</span>
-              {PREPARATION_PRESETS[currentMaster.id].slice(0, 3).map((prep) => (
+              {PREPARATION_PRESETS[currentMaster.id]?.slice(0, 3).map((prep) => (
                 <button
                   key={prep}
                   type="button"
                   onClick={() => onChange({ ...value, preparationState: prep })}
                   className={`text-[9px] px-1.5 py-0.2 rounded transition-colors ${
                     value.preparationState === prep
-                      ? 'bg-secondary text-secondary-foreground font-semibold'
-                      : 'hover:bg-muted text-muted-foreground underline underline-offset-2'
+                      ? "bg-secondary text-secondary-foreground font-semibold"
+                      : "hover:bg-muted text-muted-foreground underline underline-offset-2"
                   }`}
                 >
                   {prep}
@@ -448,8 +445,8 @@ export function SemanticIngredientPicker({
                   onClick={() => handleSelectVariety(variety)}
                   className={`p-3 rounded-xl border cursor-pointer transition-all flex items-start justify-between ${
                     isActive
-                      ? 'border-primary bg-primary/5 text-primary shadow-sm'
-                      : 'border-border bg-card hover:bg-accent/50 text-foreground'
+                      ? "border-primary bg-primary/5 text-primary shadow-sm"
+                      : "border-border bg-card hover:bg-accent/50 text-foreground"
                   }`}
                 >
                   <div className="space-y-1">
@@ -486,7 +483,9 @@ export function SemanticIngredientPicker({
 
           <div className="space-y-3 py-2 text-xs">
             <div>
-              <label className="font-medium text-foreground block mb-1">Ingredient Canonical Name</label>
+              <label className="font-medium text-foreground block mb-1">
+                Ingredient Canonical Name
+              </label>
               <Input
                 placeholder="e.g. All-Purpose Flour, Dark Brown Sugar, Clarified Ghee..."
                 value={customName}
@@ -501,7 +500,7 @@ export function SemanticIngredientPicker({
                 value={customCategory}
                 onChange={(e) => setCustomCategory(e.target.value as IngredientCategory)}
               >
-                {CATEGORIES.filter((c) => c !== 'All').map((c) => (
+                {CATEGORIES.filter((c) => c !== "All").map((c) => (
                   <option key={c} value={c}>
                     {c}
                   </option>
@@ -513,7 +512,16 @@ export function SemanticIngredientPicker({
               <label className="font-medium text-foreground block mb-1">Allergens Present</label>
               <div className="flex flex-wrap gap-1.5">
                 {(
-                  ['Dairy', 'Gluten', 'Peanuts', 'Tree Nuts', 'Eggs', 'Soy', 'Fish', 'Sesame'] as AllergenType[]
+                  [
+                    "Dairy",
+                    "Gluten",
+                    "Peanuts",
+                    "Tree Nuts",
+                    "Eggs",
+                    "Soy",
+                    "Fish",
+                    "Sesame",
+                  ] as AllergenType[]
                 ).map((alg) => {
                   const has = customAllergens.includes(alg);
                   return (
@@ -522,13 +530,13 @@ export function SemanticIngredientPicker({
                       type="button"
                       onClick={() =>
                         setCustomAllergens((prev) =>
-                          has ? prev.filter((a) => a !== alg) : [...prev, alg]
+                          has ? prev.filter((a) => a !== alg) : [...prev, alg],
                         )
                       }
                       className={`text-[10px] px-2.5 py-1 rounded-full border transition-colors ${
                         has
-                          ? 'bg-amber-500 text-white border-amber-600 font-medium'
-                          : 'bg-muted text-muted-foreground border-transparent hover:bg-accent'
+                          ? "bg-amber-500 text-white border-amber-600 font-medium"
+                          : "bg-muted text-muted-foreground border-transparent hover:bg-accent"
                       }`}
                     >
                       {alg}
@@ -546,7 +554,10 @@ export function SemanticIngredientPicker({
                 onChange={(e) => setCustomDiabetic(e.target.checked)}
                 className="rounded border-border text-primary"
               />
-              <label htmlFor="diabeticFriendlyCheck" className="text-xs text-foreground cursor-pointer">
+              <label
+                htmlFor="diabeticFriendlyCheck"
+                className="text-xs text-foreground cursor-pointer"
+              >
                 Diabetic-Friendly (Low glycemic index / high fiber)
               </label>
             </div>

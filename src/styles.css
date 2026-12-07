@@ -39,13 +39,13 @@
   --color-ring: var(--ring);
 
   /* Warm Pantry Custom Tokens */
-  --color-cream: #FAF6F0;
-  --color-card-white: #FFFDF9;
-  --color-espresso: #2C231B;
-  --color-clay: #C4633F;
-  --color-sage: #7C9070;
-  --color-honey: #D9A441;
-  --color-linen: #E9DFD2;
+  --color-cream: #faf6f0;
+  --color-card-white: #fffdf9;
+  --color-espresso: #2c231b;
+  --color-clay: #c4633f;
+  --color-sage: #7c9070;
+  --color-honey: #d9a441;
+  --color-linen: #e9dfd2;
 
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -62,41 +62,41 @@
   --radius: 1.125rem;
 
   /* Mode 2: Afternoon / Sunset / Warm Pantry (Signature Core Palette) */
-  --background: #FAF6F0;
-  --card: #FFFDF9;
-  --card-foreground: #2C231B;
-  --foreground: #2C231B;
+  --background: #faf6f0;
+  --card: #fffdf9;
+  --card-foreground: #2c231b;
+  --foreground: #2c231b;
 
-  --popover: #FFFDF9;
-  --popover-foreground: #2C231B;
+  --popover: #fffdf9;
+  --popover-foreground: #2c231b;
 
-  --primary: #C4633F; /* Warm Terracotta / Sunset Clay */
-  --primary-foreground: #FFFDF9;
+  --primary: #c4633f; /* Warm Terracotta / Sunset Clay */
+  --primary-foreground: #fffdf9;
 
-  --secondary: #EBF1EA; /* Muted Sage-tinted secondary */
-  --secondary-foreground: #2C231B;
+  --secondary: #ebf1ea; /* Muted Sage-tinted secondary */
+  --secondary-foreground: #2c231b;
 
-  --muted: #F4EDE4;
-  --muted-foreground: #7D6D5E;
+  --muted: #f4ede4;
+  --muted-foreground: #7d6d5e;
 
-  --accent: #F5EEE4;
-  --accent-foreground: #2C231B;
+  --accent: #f5eee4;
+  --accent-foreground: #2c231b;
 
-  --destructive: #C54438;
-  --destructive-foreground: #FFFDF9;
+  --destructive: #c54438;
+  --destructive-foreground: #fffdf9;
 
-  --border: #E9DFD2; /* Warm Linen */
-  --input: #E9DFD2;
-  --ring: #C4633F;
+  --border: #e9dfd2; /* Warm Linen */
+  --input: #e9dfd2;
+  --ring: #c4633f;
 
   /* Semantic helper tokens */
-  --clay: #C4633F;
-  --sage: #7C9070;
-  --sage-bg: #EBF1EA;
-  --honey: #D9A441;
-  --linen: #E9DFD2;
-  --espresso: #2C231B;
-  --peach: #F8EFE4;
+  --clay: #c4633f;
+  --sage: #7c9070;
+  --sage-bg: #ebf1ea;
+  --honey: #d9a441;
+  --linen: #e9dfd2;
+  --espresso: #2c231b;
+  --peach: #f8efe4;
 
   --topbar-bg: rgba(250, 246, 240, 0.95);
   --featured-gradient-start: rgba(250, 246, 240, 0.94);
@@ -106,54 +106,54 @@
   --shadow-lift: 0 16px 36px -4px rgba(44, 35, 27, 0.09), 0 4px 12px -2px rgba(44, 35, 27, 0.04);
   --shadow-glow: 0 0 20px rgba(196, 99, 63, 0.15);
 
-  --sidebar: #FAF6F0;
-  --sidebar-foreground: #2C231B;
-  --sidebar-primary: #C4633F;
-  --sidebar-primary-foreground: #FFFDF9;
-  --sidebar-accent: #EBF1EA;
-  --sidebar-accent-foreground: #2C231B;
-  --sidebar-border: #E9DFD2;
-  --sidebar-ring: #C4633F;
+  --sidebar: #faf6f0;
+  --sidebar-foreground: #2c231b;
+  --sidebar-primary: #c4633f;
+  --sidebar-primary-foreground: #fffdf9;
+  --sidebar-accent: #ebf1ea;
+  --sidebar-accent-foreground: #2c231b;
+  --sidebar-border: #e9dfd2;
+  --sidebar-ring: #c4633f;
 }
 
 /* Mode 1: Early Morning & Sunshine (Crisp, Brighter, Cool & Clean Dawn) */
 [data-theme="morning"] {
   --radius: 1.125rem;
 
-  --background: #F4F8F6; /* Crisp cool morning air / dawn mist */
-  --card: #FFFFFF;       /* Pure clean morning porcelain */
-  --card-foreground: #1E282A;
-  --foreground: #1E282A; /* Crisp morning slate ink */
+  --background: #f4f8f6; /* Crisp cool morning air / dawn mist */
+  --card: #ffffff; /* Pure clean morning porcelain */
+  --card-foreground: #1e282a;
+  --foreground: #1e282a; /* Crisp morning slate ink */
 
-  --popover: #FFFFFF;
-  --popover-foreground: #1E282A;
+  --popover: #ffffff;
+  --popover-foreground: #1e282a;
 
-  --primary: #E07A2B; /* Fresh Dawn Tangerine / Golden Sunshine */
-  --primary-foreground: #FFFFFF;
+  --primary: #e07a2b; /* Fresh Dawn Tangerine / Golden Sunshine */
+  --primary-foreground: #ffffff;
 
-  --secondary: #E3F1EC; /* Dew-kissed herb garden */
+  --secondary: #e3f1ec; /* Dew-kissed herb garden */
   --secondary-foreground: #163628;
 
-  --muted: #EBF3F0;
-  --muted-foreground: #5B726C; /* Clean cool sage-slate */
+  --muted: #ebf3f0;
+  --muted-foreground: #5b726c; /* Clean cool sage-slate */
 
-  --accent: #E5F3EE;
-  --accent-foreground: #1E282A;
+  --accent: #e5f3ee;
+  --accent-foreground: #1e282a;
 
-  --destructive: #DC3545;
-  --destructive-foreground: #FFFFFF;
+  --destructive: #dc3545;
+  --destructive-foreground: #ffffff;
 
-  --border: #DDE8E3; /* Cool clean morning border */
-  --input: #DDE8E3;
-  --ring: #E07A2B;
+  --border: #dde8e3; /* Cool clean morning border */
+  --input: #dde8e3;
+  --ring: #e07a2b;
 
-  --clay: #E07A2B;
+  --clay: #e07a2b;
   --sage: #389868; /* Vibrant morning mint / fresh basil */
-  --sage-bg: #E1F4EB;
-  --honey: #F59E0B; /* Bright golden morning sunbeam */
-  --linen: #DDE8E3;
-  --espresso: #1E282A;
-  --peach: #FDF0E4;
+  --sage-bg: #e1f4eb;
+  --honey: #f59e0b; /* Bright golden morning sunbeam */
+  --linen: #dde8e3;
+  --espresso: #1e282a;
+  --peach: #fdf0e4;
 
   --topbar-bg: rgba(244, 248, 246, 0.95);
   --featured-gradient-start: rgba(244, 248, 246, 0.95);
@@ -163,14 +163,14 @@
   --shadow-lift: 0 16px 36px -4px rgba(30, 40, 42, 0.08), 0 4px 12px -2px rgba(30, 40, 42, 0.03);
   --shadow-glow: 0 0 20px rgba(224, 122, 43, 0.2);
 
-  --sidebar: #F4F8F6;
-  --sidebar-foreground: #1E282A;
-  --sidebar-primary: #E07A2B;
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: #E3F1EC;
+  --sidebar: #f4f8f6;
+  --sidebar-foreground: #1e282a;
+  --sidebar-primary: #e07a2b;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e3f1ec;
   --sidebar-accent-foreground: #163628;
-  --sidebar-border: #DDE8E3;
-  --sidebar-ring: #E07A2B;
+  --sidebar-border: #dde8e3;
+  --sidebar-ring: #e07a2b;
 }
 
 /* Mode 3: Night & Rest (Cool, Deep Slumber, Restful, Anti-Glare & Relaxing) */
@@ -178,40 +178,40 @@
 .dark {
   --radius: 1.125rem;
 
-  --background: #0D121B; /* Cool deep midnight obsidian slate */
-  --card: #151D29;       /* Serene midnight counter */
-  --card-foreground: #E3E9F2;
-  --foreground: #E3E9F2; /* Soft moonlit silver slate - soothing on tired eyes */
+  --background: #0d121b; /* Cool deep midnight obsidian slate */
+  --card: #151d29; /* Serene midnight counter */
+  --card-foreground: #e3e9f2;
+  --foreground: #e3e9f2; /* Soft moonlit silver slate - soothing on tired eyes */
 
-  --popover: #151D29;
-  --popover-foreground: #E3E9F2;
+  --popover: #151d29;
+  --popover-foreground: #e3e9f2;
 
-  --primary: #E59560; /* Soft soothing moonlit hearth / warm bedside glow */
-  --primary-foreground: #0D121B;
+  --primary: #e59560; /* Soft soothing moonlit hearth / warm bedside glow */
+  --primary-foreground: #0d121b;
 
-  --secondary: #1C2636; /* Midnight indigo secondary */
-  --secondary-foreground: #E3E9F2;
+  --secondary: #1c2636; /* Midnight indigo secondary */
+  --secondary-foreground: #e3e9f2;
 
   --muted: #182230;
-  --muted-foreground: #8393A8; /* Quiet twilight slate */
+  --muted-foreground: #8393a8; /* Quiet twilight slate */
 
-  --accent: #1F2A3D;
-  --accent-foreground: #E3E9F2;
+  --accent: #1f2a3d;
+  --accent-foreground: #e3e9f2;
 
-  --destructive: #E05D50;
-  --destructive-foreground: #FFFDF9;
+  --destructive: #e05d50;
+  --destructive-foreground: #fffdf9;
 
-  --border: #232E3F; /* Soft twilight divider */
-  --input: #232E3F;
-  --ring: #E59560;
+  --border: #232e3f; /* Soft twilight divider */
+  --input: #232e3f;
+  --ring: #e59560;
 
-  --clay: #E59560;
-  --sage: #6AB38E; /* Restful eucalyptus */
+  --clay: #e59560;
+  --sage: #6ab38e; /* Restful eucalyptus */
   --sage-bg: #142721;
-  --honey: #EBBF57; /* Soft moonlight gold */
-  --linen: #232E3F;
-  --espresso: #E3E9F2;
-  --peach: #231B15;
+  --honey: #ebbf57; /* Soft moonlight gold */
+  --linen: #232e3f;
+  --espresso: #e3e9f2;
+  --peach: #231b15;
 
   --topbar-bg: rgba(13, 18, 27, 0.95);
   --featured-gradient-start: rgba(13, 18, 27, 0.96);
@@ -221,14 +221,14 @@
   --shadow-lift: 0 16px 36px -4px rgba(0, 0, 0, 0.6);
   --shadow-glow: 0 0 20px rgba(229, 149, 96, 0.25);
 
-  --sidebar: #0D121B;
-  --sidebar-foreground: #E3E9F2;
-  --sidebar-primary: #E59560;
-  --sidebar-primary-foreground: #0D121B;
-  --sidebar-accent: #1C2636;
-  --sidebar-accent-foreground: #E3E9F2;
-  --sidebar-border: #232E3F;
-  --sidebar-ring: #E59560;
+  --sidebar: #0d121b;
+  --sidebar-foreground: #e3e9f2;
+  --sidebar-primary: #e59560;
+  --sidebar-primary-foreground: #0d121b;
+  --sidebar-accent: #1c2636;
+  --sidebar-accent-foreground: #e3e9f2;
+  --sidebar-border: #232e3f;
+  --sidebar-ring: #e59560;
 }
 
 @layer base {
@@ -247,15 +247,26 @@
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family:
+      "Nunito Sans",
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
     font-size: 14.5px;
     line-height: 1.6;
     letter-spacing: -0.01em;
     -webkit-font-smoothing: antialiased;
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    font-family: 'Fraunces', Georgia, serif;
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Fraunces", Georgia, serif;
     font-weight: 500;
     color: var(--foreground);
     letter-spacing: -0.02em;
@@ -277,7 +288,10 @@
   }
 
   /* Tabular figures for crisp ingredient quantity alignment */
-  .tabular, [data-testid^="quantity-"], .quantity-number, .stat-number {
+  .tabular,
+  [data-testid^="quantity-"],
+  .quantity-number,
+  .stat-number {
     font-variant-numeric: tabular-nums;
   }
 }
@@ -293,7 +307,9 @@
   margin-left: -13px;
   will-change: transform;
   filter: drop-shadow(1.5px 2.5px 2px rgba(31, 21, 13, 0.38));
-  transition: opacity 150ms ease, filter 80ms ease;
+  transition:
+    opacity 150ms ease,
+    filter 80ms ease;
 }
 
 .wooden-ladle-cursor-overlay.is-pressing {
@@ -325,7 +341,7 @@
   margin-left: -14px;
   pointer-events: none;
   border-radius: 50%;
-  border: 1.5px solid #F59E0B;
+  border: 1.5px solid #f59e0b;
   animation: ladleRippleExpand 400ms cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
 }
 
@@ -336,7 +352,7 @@
   width: 3.5px;
   height: 3.5px;
   border-radius: 50%;
-  background: #F59E0B;
+  background: #f59e0b;
   pointer-events: none;
   animation: ladleSparkFly 380ms cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
 }
@@ -345,11 +361,11 @@
   0% {
     transform: scale(0.2);
     opacity: 1;
-    border-color: #F59E0B;
+    border-color: #f59e0b;
   }
   60% {
     opacity: 0.85;
-    border-color: #E07A2B;
+    border-color: #e07a2b;
   }
   100% {
     transform: scale(2.5);
@@ -376,10 +392,18 @@
 
 /* Animations */
 @keyframes tuckIntoVault {
-  0% { transform: scale(1) translateY(0); }
-  40% { transform: scale(1.18) translateY(-4px); }
-  70% { transform: scale(0.92) translateY(2px); }
-  100% { transform: scale(1) translateY(0); }
+  0% {
+    transform: scale(1) translateY(0);
+  }
+  40% {
+    transform: scale(1.18) translateY(-4px);
+  }
+  70% {
+    transform: scale(0.92) translateY(2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+  }
 }
 
 .tuck-animation {
@@ -387,8 +411,13 @@
 }
 
 @keyframes gentlePulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.65; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
 }
 
 @keyframes pageReveal {
@@ -403,19 +432,35 @@
 }
 
 @keyframes floatGentle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 
 @keyframes simmerWarm {
-  0%, 100% { transform: rotate(0deg) scale(1); }
-  25% { transform: rotate(1.5deg) scale(1.02); }
-  75% { transform: rotate(-1.5deg) scale(1.01); }
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(1.5deg) scale(1.02);
+  }
+  75% {
+    transform: rotate(-1.5deg) scale(1.01);
+  }
 }
 
 @keyframes shimmerSweep {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(200%); }
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
 }
 
 .auth-card-enter {
@@ -431,17 +476,23 @@
 }
 
 /* Fluid Page Entry and Smooth Transition Helpers */
-.standard-page, .discover-page, .detail-page {
+.standard-page,
+.discover-page,
+.detail-page {
   animation: pageReveal 380ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 /* Button & Interactive Tactile Polish */
-button, .btn, [role="button"] {
+button,
+.btn,
+[role="button"] {
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
-button:active, .btn:active, [role="button"]:active {
+button:active,
+.btn:active,
+[role="button"]:active {
   transform: scale(0.98);
   transition: transform 90ms ease-out;
 }
@@ -451,7 +502,7 @@ button:active, .btn:active, [role="button"]:active {
   min-height: 100vh;
   width: 100vw;
   background-color: var(--background);
-  background-image: 
+  background-image:
     radial-gradient(ellipse at top left, var(--secondary) 0%, transparent 60%),
     radial-gradient(ellipse at bottom right, var(--peach) 0%, transparent 60%);
   display: flex;
@@ -526,7 +577,9 @@ button:active, .btn:active, [role="button"]:active {
   overflow-y: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1), transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    width 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 250ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .sidebar.sidebar-collapsed {
@@ -641,7 +694,9 @@ button:active, .btn:active, [role="button"]:active {
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 600 23px 'Fraunces', serif;
+  font:
+    600 23px "Fraunces",
+    serif;
   color: var(--foreground);
   text-decoration: none;
   outline: none;
@@ -725,7 +780,9 @@ button:active, .btn:active, [role="button"]:active {
   background: var(--primary);
   color: var(--primary-foreground);
   box-shadow: 0 4px 14px rgba(196, 99, 63, 0.25);
-  transition: transform 180ms ease, box-shadow 180ms ease;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
 }
 
 .sidebar-add:hover {
@@ -745,7 +802,7 @@ button:active, .btn:active, [role="button"]:active {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Fraunces', serif;
+  font-family: "Fraunces", serif;
   font-weight: 700;
   flex-shrink: 0;
   line-height: 1;
@@ -758,7 +815,9 @@ button:active, .btn:active, [role="button"]:active {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  transition: margin-left 220ms cubic-bezier(0.16, 1, 0.3, 1), width 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    margin-left 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    width 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .main-content.sidebar-collapsed {
@@ -886,7 +945,7 @@ button:active, .btn:active, [role="button"]:active {
 
 .topbar-persona-btn.active {
   background: var(--clay);
-  color: #FFFDF9;
+  color: #fffdf9;
 }
 
 /* Color Scheme Segmented Slider & Tactile Animations */
@@ -919,7 +978,10 @@ button:active, .btn:active, [role="button"]:active {
   border-radius: 9999px;
   pointer-events: none;
   z-index: 1;
-  transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1), background 240ms ease, box-shadow 240ms ease;
+  transition:
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 240ms ease,
+    box-shadow 240ms ease;
   box-sizing: border-box;
 }
 
@@ -932,17 +994,17 @@ button:active, .btn:active, [role="button"]:active {
 
 /* Dynamic glowing colors for the sliding indicator thumb */
 .theme-thumb-morning {
-  background: linear-gradient(135deg, #E07A2B 0%, #F59E0B 100%);
+  background: linear-gradient(135deg, #e07a2b 0%, #f59e0b 100%);
   box-shadow: 0 2px 10px rgba(224, 122, 43, 0.4);
 }
 
 .theme-thumb-sunset {
-  background: linear-gradient(135deg, #C4633F 0%, #DE7B57 100%);
+  background: linear-gradient(135deg, #c4633f 0%, #de7b57 100%);
   box-shadow: 0 2px 10px rgba(196, 99, 63, 0.4);
 }
 
 .theme-thumb-night {
-  background: linear-gradient(135deg, #E59560 0%, #F6AD55 100%);
+  background: linear-gradient(135deg, #e59560 0%, #f6ad55 100%);
   box-shadow: 0 2px 12px rgba(229, 149, 96, 0.45);
 }
 
@@ -965,7 +1027,9 @@ button:active, .btn:active, [role="button"]:active {
   font-weight: 600;
   line-height: 1;
   cursor: pointer;
-  transition: color 200ms ease, transform 180ms ease;
+  transition:
+    color 200ms ease,
+    transform 180ms ease;
   white-space: nowrap;
   box-sizing: border-box;
 }
@@ -989,13 +1053,13 @@ button:active, .btn:active, [role="button"]:active {
 }
 
 .theme-slider-btn.active {
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 /* In dark/night mode, dark ink contrasts over the soft golden moonbeam indicator */
 [data-theme="night"] .theme-slider-btn.active,
 .dark .theme-slider-btn.active {
-  color: #0D121B;
+  color: #0d121b;
   font-weight: 700;
 }
 
@@ -1152,7 +1216,7 @@ button:active, .btn:active, [role="button"]:active {
 
 .pantry-chip.selected {
   background: var(--sage);
-  color: #FFFDF9;
+  color: #fffdf9;
   border-color: var(--sage);
   font-weight: 600;
 }
@@ -1239,7 +1303,11 @@ button:active, .btn:active, [role="button"]:active {
   position: relative;
   padding: 38px;
   max-width: 52%;
-  background: linear-gradient(to right, var(--featured-gradient-start) 75%, var(--featured-gradient-end));
+  background: linear-gradient(
+    to right,
+    var(--featured-gradient-start) 75%,
+    var(--featured-gradient-end)
+  );
   height: 100%;
   display: flex;
   flex-direction: column;
@@ -1330,7 +1398,9 @@ select option {
   border-radius: 20px;
   overflow: hidden;
   background: var(--card);
-  transition: transform 220ms ease, box-shadow 220ms ease;
+  transition:
+    transform 220ms ease,
+    box-shadow 220ms ease;
   min-width: 0;
   box-shadow: var(--shadow-warm);
   display: flex;
@@ -1383,7 +1453,7 @@ select option {
   left: 14px;
   bottom: 14px;
   background: var(--sage);
-  color: #FFFDF9;
+  color: #fffdf9;
   font-size: 11.5px;
   font-weight: 700;
   padding: 4px 11px;
@@ -1412,7 +1482,9 @@ select option {
 .save-button svg {
   color: var(--foreground);
   stroke: currentColor;
-  transition: transform 180ms ease, color 180ms ease;
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
 }
 
 .save-button:hover {
@@ -1513,7 +1585,7 @@ select option {
 }
 
 .recipe-title {
-  font-family: 'Fraunces', serif;
+  font-family: "Fraunces", serif;
   font-size: 18px;
   line-height: 1.35;
   color: var(--foreground);
@@ -1610,7 +1682,7 @@ select option {
 }
 
 .page-heading h1 {
-  font-family: 'Fraunces', Georgia, serif;
+  font-family: "Fraunces", Georgia, serif;
   font-size: 34px;
   line-height: 1.2;
   margin: 4px 0 10px;
@@ -1732,7 +1804,11 @@ select option {
   min-height: 148px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
   cursor: pointer;
-  transition: transform 200ms cubic-bezier(0.2, 0.9, 0.4, 1), box-shadow 200ms ease, border-color 200ms ease, background-color 200ms ease;
+  transition:
+    transform 200ms cubic-bezier(0.2, 0.9, 0.4, 1),
+    box-shadow 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
 }
 
 .collection-item:hover {
@@ -1743,7 +1819,9 @@ select option {
 
 .collection-item.is-selected {
   border-color: var(--primary) !important;
-  box-shadow: 0 0 0 1.5px var(--primary), 0 6px 18px rgba(196, 99, 63, 0.16) !important;
+  box-shadow:
+    0 0 0 1.5px var(--primary),
+    0 6px 18px rgba(196, 99, 63, 0.16) !important;
   background: color-mix(in srgb, var(--primary) 5%, var(--card)) !important;
 }
 
@@ -2018,7 +2096,7 @@ select option {
 
 .step-done .step-number {
   background: var(--sage);
-  color: #FFFDF9;
+  color: #fffdf9;
 }
 
 /* Distraction-Free Cooking Mode */
@@ -2103,7 +2181,7 @@ select option {
   display: block;
   font-size: 9.5px;
   color: var(--muted-foreground);
-  font-family: 'Nunito Sans', sans-serif;
+  font-family: "Nunito Sans", sans-serif;
   font-weight: 600;
   margin-top: 4px;
 }
@@ -2140,7 +2218,9 @@ select option {
   border: 1px solid var(--border);
   background: var(--card);
   margin-bottom: 8px;
-  transition: background-color 0.15s ease, opacity 0.15s ease;
+  transition:
+    background-color 0.15s ease,
+    opacity 0.15s ease;
 }
 
 @media (max-width: 640px) {
@@ -2169,8 +2249,10 @@ div:first-child > .aisle-header,
   body * {
     visibility: hidden;
   }
-  .printable-receipt, .printable-receipt *,
-  .printable-recipe-card, .printable-recipe-card * {
+  .printable-receipt,
+  .printable-receipt *,
+  .printable-recipe-card,
+  .printable-recipe-card * {
     visibility: visible;
   }
   .printable-receipt {
@@ -2197,7 +2279,13 @@ div:first-child > .aisle-header,
     background: #fff !important;
     color: #000 !important;
   }
-  .detail-actions, .serving-stepper, .sidebar, .vault-topbar, .back-to-top, .notification-bell, .wooden-ladle-cursor-overlay {
+  .detail-actions,
+  .serving-stepper,
+  .sidebar,
+  .vault-topbar,
+  .back-to-top,
+  .notification-bell,
+  .wooden-ladle-cursor-overlay {
     display: none !important;
   }
 }
@@ -2213,19 +2301,25 @@ div:first-child > .aisle-header,
 }
 
 @media (max-width: 1100px) {
-  .sidebar { width: 220px; }
+  .sidebar {
+    width: 220px;
+  }
   .main-content {
     margin-left: 220px;
     width: calc(100% - 220px);
   }
-  .recipe-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recipe-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .recipe-details-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
     width: 100%;
     min-width: 0;
   }
-  .planner-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .planner-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 768px) {
@@ -2258,7 +2352,9 @@ div:first-child > .aisle-header,
     width: 100% !important;
     padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
   }
-  .vault-topbar { display: none; }
+  .vault-topbar {
+    display: none;
+  }
   .mobile-header {
     display: flex;
     justify-content: space-between;
@@ -2272,9 +2368,18 @@ div:first-child > .aisle-header,
     width: 100%;
     min-width: 0;
   }
-  .discover-page, .standard-page, .detail-page, .editor-page, .profile-page, .settings-page { padding: 16px 14px; }
-  .discover-heading h1 { font-size: clamp(22px, 5.5vw, 30px); }
-  
+  .discover-page,
+  .standard-page,
+  .detail-page,
+  .editor-page,
+  .profile-page,
+  .settings-page {
+    padding: 16px 14px;
+  }
+  .discover-heading h1 {
+    font-size: clamp(22px, 5.5vw, 30px);
+  }
+
   /* Snappy 2-Column Recipe Grid for Mobile */
   .recipe-grid {
     display: grid;
@@ -2356,12 +2461,12 @@ div:first-child > .aisle-header,
     gap: 8px 12px !important;
     font-size: 11px !important;
   }
-  
+
   /* Hide the 7-column planner matrix on mobile in favor of the mobile day-picker */
   .planner-grid {
     display: none !important;
   }
-  
+
   .page-footer {
     padding: 16px 16px calc(84px + env(safe-area-inset-bottom, 0px)) 16px;
     align-items: flex-start;
@@ -2369,7 +2474,14 @@ div:first-child > .aisle-header,
 }
 
 @media (max-width: 640px) {
-  .discover-page, .standard-page, .detail-page, .editor-page, .profile-page, .settings-page { padding: 14px 14px; }
+  .discover-page,
+  .standard-page,
+  .detail-page,
+  .editor-page,
+  .profile-page,
+  .settings-page {
+    padding: 14px 14px;
+  }
   .pantry-strip {
     padding: 14px 14px;
     margin: 10px 0 16px;
@@ -2397,9 +2509,18 @@ div:first-child > .aisle-header,
     border-radius: 9999px;
     white-space: nowrap;
   }
-  .search-row { flex-direction: row; gap: 8px; }
-  .search-input { flex: 1; }
-  .filter-button { padding: 0 12px; height: 40px; font-size: 12px; }
+  .search-row {
+    flex-direction: row;
+    gap: 8px;
+  }
+  .search-input {
+    flex: 1;
+  }
+  .filter-button {
+    padding: 0 12px;
+    height: 40px;
+    font-size: 12px;
+  }
   .category-tabs {
     margin: 0;
     gap: 8px;
@@ -2440,7 +2561,12 @@ div:first-child > .aisle-header,
   .recipe-card-body .recipe-title {
     font-size: 12.5px;
   }
-  .discover-page, .standard-page, .detail-page, .editor-page, .profile-page, .settings-page {
+  .discover-page,
+  .standard-page,
+  .detail-page,
+  .editor-page,
+  .profile-page,
+  .settings-page {
     padding: 10px 10px;
   }
 }
@@ -2454,7 +2580,7 @@ div:first-child > .aisle-header,
 [cmdk-root] {
   background: var(--card) !important;
   color: var(--foreground) !important;
-  font-family: 'Nunito Sans', sans-serif !important;
+  font-family: "Nunito Sans", sans-serif !important;
 }
 
 [cmdk-group-heading] {
@@ -2467,7 +2593,9 @@ div:first-child > .aisle-header,
 }
 
 [cmdk-item] {
-  transition: background 150ms ease, transform 150ms ease;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
 }
 
 [cmdk-item][data-selected="true"] {
@@ -2491,5 +2619,3 @@ div:first-child > .aisle-header,
   -ms-overflow-style: none !important;
   scrollbar-width: none !important;
 }
-
-

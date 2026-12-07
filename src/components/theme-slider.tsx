@@ -88,8 +88,13 @@ export function ThemeSlider({
             onClick={() => setTheme(opt.id)}
             onKeyDown={(e) => handleKeyDown(e, idx)}
           >
-            <Icon size={compact ? 13 : iconOnly ? 16 : 14} className={`theme-slider-icon ${isActive ? "active-icon" : ""}`} />
-            {!compact && !iconOnly && <span className="theme-slider-text hidden sm:inline">{opt.label}</span>}
+            <Icon
+              size={compact ? 13 : iconOnly ? 16 : 14}
+              className={`theme-slider-icon ${isActive ? "active-icon" : ""}`}
+            />
+            {!compact && !iconOnly && (
+              <span className="theme-slider-text hidden sm:inline">{opt.label}</span>
+            )}
           </button>
         );
       })}

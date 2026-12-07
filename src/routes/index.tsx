@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useMemo } from 'react';
+import { useState, useMemo } from "react";
 import {
   Search,
   SlidersHorizontal,
@@ -19,39 +19,38 @@ import {
   ShieldCheck,
   AlertTriangle,
   ArrowUpDown,
-} from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from '@/components/ui/dialog';
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select';
-import { useVault } from '@/components/vault-provider';
-import { RecipeCard, EmptyState } from '@/components/recipe-card';
-import { RecipeGridSkeleton } from '@/components/ui/skeleton-loaders';
+} from "@/components/ui/select";
+import { useVault } from "@/components/vault-provider";
+import { RecipeCard, EmptyState } from "@/components/recipe-card";
+import { RecipeGridSkeleton } from "@/components/ui/skeleton-loaders";
 import {
   calculatePantryMatch,
   calculateRecommendationScore,
   evaluatePantryFreshness,
   evaluateRecipeHealthConditions,
-} from '@/lib/recipes';
-import pasta from '@/assets/lemon-pasta.jpg';
+} from "@/lib/recipes";
+import pasta from "@/assets/lemon-pasta.jpg";
 
 export const Route = createFileRoute("/")({
   component: Index,
   head: () => ({
     meta: [
-      { title: 'Discover Recipes · RecipeVault' },
-      { name: 'description', content: 'A warm, database-driven culinary shelf. Discover recipes, match pantry ingredients, and cook with joy.' },
+      { title: "Discover Recipes · RecipeVault" },
+      {
+        name: "description",
+        content:
+          "A warm, database-driven culinary shelf. Discover recipes, match pantry ingredients, and cook with joy.",
+      },
     ],
   }),
 });
@@ -59,13 +58,13 @@ export const Route = createFileRoute("/")({
 function Index() {
   const { items, currentUser, pantry, pantryStockDates, togglePantryItem } = useVault();
 
-  const [query, setQuery] = useState('');
-  const [category, setCategory] = useState('All recipes');
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState("All recipes");
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [diet, setDiet] = useState('All diets');
-  const [time, setTime] = useState('Any time');
-  const [cuisineFilter, setCuisineFilter] = useState('All cuisines');
-  const [sort, setSort] = useState('Recommended');
+  const [diet, setDiet] = useState("All diets");
+  const [time, setTime] = useState("Any time");
+  const [cuisineFilter, setCuisineFilter] = useState("All cuisines");
+  const [sort, setSort] = useState("Recommended");
   const [pantryMatchOnly, setPantryMatchOnly] = useState(false);
   const [healthMatchOnly, setHealthMatchOnly] = useState(false);
   const [expiringOnly, setExpiringOnly] = useState(false);
@@ -76,37 +75,39 @@ function Index() {
   }, [pantry, pantryStockDates]);
 
   const expiringSoonItems = useMemo(() => {
-    return pantryFreshness.filter(item => item.status === 'expiring' || item.status === 'use-soon');
+    return pantryFreshness.filter(
+      (item) => item.status === "expiring" || item.status === "use-soon",
+    );
   }, [pantryFreshness]);
 
   // Common pantry ingredients to toggle quickly
   const quickPantryOptions = [
-    'Artisan Pasta',
-    'Extra Virgin Olive Oil',
-    'Garlic',
-    'Tomatoes',
-    'Lemon',
-    'Ricotta',
-    'Chickpeas',
-    'Chicken Breast',
-    'Fresh Basil',
+    "Artisan Pasta",
+    "Extra Virgin Olive Oil",
+    "Garlic",
+    "Tomatoes",
+    "Lemon",
+    "Ricotta",
+    "Chickpeas",
+    "Chicken Breast",
+    "Fresh Basil",
   ];
 
   const categories = [
-    { name: 'All recipes', icon: Utensils },
-    { name: 'Breakfast', icon: Sun },
-    { name: 'Lunch', icon: Leaf },
-    { name: 'Dinner', icon: Soup },
-    { name: 'Quick & easy', icon: Clock },
-    { name: 'Vegetarian', icon: Leaf },
-    { name: 'Desserts', icon: Cookie },
+    { name: "All recipes", icon: Utensils },
+    { name: "Breakfast", icon: Sun },
+    { name: "Lunch", icon: Leaf },
+    { name: "Dinner", icon: Soup },
+    { name: "Quick & easy", icon: Clock },
+    { name: "Vegetarian", icon: Leaf },
+    { name: "Desserts", icon: Cookie },
   ];
 
   // Filter and rank recipes
   const processedRecipes = useMemo(() => {
     return items
-      .filter(r => r.status !== 'Draft')
-      .map(recipe => {
+      .filter((r) => r.status !== "Draft")
+      .map((recipe) => {
         const pantryMatch = calculatePantryMatch(recipe, pantry);
         const recScore = calculateRecommendationScore(recipe, currentUser);
         return {
@@ -120,37 +121,48 @@ function Index() {
         if (pantryMatchOnly && pantryMatch.matchPercentage < 50) return false;
 
         // Category filter
-        if (category === 'Quick & easy' && recipe.time > 30) return false;
-        if (category === 'Vegetarian' && !['Vegetarian', 'Vegan'].includes(recipe.diet)) return false;
-        if (category !== 'All recipes' && category !== 'Quick & easy' && category !== 'Vegetarian' && recipe.category !== category) return false;
+        if (category === "Quick & easy" && recipe.time > 30) return false;
+        if (category === "Vegetarian" && !["Vegetarian", "Vegan"].includes(recipe.diet))
+          return false;
+        if (
+          category !== "All recipes" &&
+          category !== "Quick & easy" &&
+          category !== "Vegetarian" &&
+          recipe.category !== category
+        )
+          return false;
 
         // Diet filter
-        if (diet !== 'All diets' && recipe.diet !== diet) return false;
+        if (diet !== "All diets" && recipe.diet !== diet) return false;
 
         // Time filter
-        if (time !== 'Any time' && recipe.time > Number(time)) return false;
+        if (time !== "Any time" && recipe.time > Number(time)) return false;
 
         // Cuisine filter
-        if (cuisineFilter !== 'All cuisines' && recipe.cuisine !== cuisineFilter) return false;
+        if (cuisineFilter !== "All cuisines" && recipe.cuisine !== cuisineFilter) return false;
 
         // Health profile match filter
         if (healthMatchOnly && (currentUser.healthConditions?.length ?? 0) > 0) {
           const healthEvals = evaluateRecipeHealthConditions(recipe);
           const matchesUser = healthEvals.some(
-            h =>
+            (h) =>
               h.isMatch &&
               currentUser.healthConditions.some(
-                c => c.toLowerCase() === h.conditionId.toLowerCase() || c.toLowerCase() === h.label.toLowerCase()
-              )
+                (c) =>
+                  c.toLowerCase() === h.conditionId.toLowerCase() ||
+                  c.toLowerCase() === h.label.toLowerCase(),
+              ),
           );
           if (!matchesUser) return false;
         }
 
         // Expiring pantry items filter
         if (expiringOnly && expiringSoonItems.length > 0) {
-          const expiringNames = expiringSoonItems.map(i => i.name.toLowerCase());
-          const usesExpiring = recipe.ingredients.some(i =>
-            expiringNames.some(e => i.name.toLowerCase().includes(e) || e.includes(i.name.toLowerCase()))
+          const expiringNames = expiringSoonItems.map((i) => i.name.toLowerCase());
+          const usesExpiring = recipe.ingredients.some((i) =>
+            expiringNames.some(
+              (e) => i.name.toLowerCase().includes(e) || e.includes(i.name.toLowerCase()),
+            ),
           );
           if (!usesExpiring) return false;
         }
@@ -162,32 +174,46 @@ function Index() {
             recipe.title.toLowerCase().includes(q) ||
             recipe.cuisine.toLowerCase().includes(q) ||
             recipe.description.toLowerCase().includes(q) ||
-            recipe.tags.some(t => t.toLowerCase().includes(q)) ||
-            recipe.ingredients.some(i => i.name.toLowerCase().includes(q));
+            recipe.tags.some((t) => t.toLowerCase().includes(q)) ||
+            recipe.ingredients.some((i) => i.name.toLowerCase().includes(q));
           if (!matches) return false;
         }
 
         return true;
       })
       .sort((a, b) => {
-        if (sort === 'Pantry match') {
+        if (sort === "Pantry match") {
           return b.pantryMatch.matchPercentage - a.pantryMatch.matchPercentage;
         }
-        if (sort === 'Quickest first') {
+        if (sort === "Quickest first") {
           return a.recipe.time - b.recipe.time;
         }
-        if (sort === 'Highest rated') {
+        if (sort === "Highest rated") {
           return Number(b.recipe.rating) - Number(a.recipe.rating);
         }
         // Default: Recommended (Relational scoring algorithm)
         return b.recScore.score - a.recScore.score;
       });
-  }, [items, pantry, currentUser, query, category, diet, time, cuisineFilter, sort, pantryMatchOnly, healthMatchOnly, expiringOnly, expiringSoonItems]);
+  }, [
+    items,
+    pantry,
+    currentUser,
+    query,
+    category,
+    diet,
+    time,
+    cuisineFilter,
+    sort,
+    pantryMatchOnly,
+    healthMatchOnly,
+    expiringOnly,
+    expiringSoonItems,
+  ]);
 
   const activeFiltersCount =
-    (diet !== 'All diets' ? 1 : 0) +
-    (time !== 'Any time' ? 1 : 0) +
-    (cuisineFilter !== 'All cuisines' ? 1 : 0) +
+    (diet !== "All diets" ? 1 : 0) +
+    (time !== "Any time" ? 1 : 0) +
+    (cuisineFilter !== "All cuisines" ? 1 : 0) +
     (pantryMatchOnly ? 1 : 0) +
     (healthMatchOnly ? 1 : 0) +
     (expiringOnly ? 1 : 0);
@@ -198,7 +224,7 @@ function Index() {
       <div className="md:hidden pt-1 pb-3">
         <div className="flex items-center gap-1.5 text-[11px] font-semibold text-clay tracking-wide uppercase mb-1">
           <span className="w-2 h-2 rounded-full bg-clay" />
-          <span>Kitchen of {currentUser.name.split(' ')[0]}</span>
+          <span>Kitchen of {currentUser.name.split(" ")[0]}</span>
           <span className="text-muted-foreground font-normal">· {currentUser.cookingSkill}</span>
         </div>
         <h1 className="text-2xl font-serif font-bold text-foreground tracking-tight leading-tight">
@@ -209,11 +235,10 @@ function Index() {
       {/* Main Discover Heading (Desktop >= 768px) */}
       <header className="discover-heading hidden md:flex">
         <div>
-          <span className="eyebrow mb-1">
-            CURATED FOR {currentUser.cookingSkill.toUpperCase()}
-          </span>
+          <span className="eyebrow mb-1">CURATED FOR {currentUser.cookingSkill.toUpperCase()}</span>
           <h1>
-            A little inspiration<br />
+            A little inspiration
+            <br />
             for your <em>next bite.</em>
           </h1>
           <p>
@@ -222,7 +247,7 @@ function Index() {
         </div>
         <div className="hidden md:flex items-center gap-2 bg-card border border-border px-3.5 py-1.5 rounded-full text-xs text-muted-foreground shadow-2xs">
           <span className="w-2 h-2 rounded-full bg-clay" />
-          <span>Kitchen of {currentUser.name.split(' ')[0]}</span>
+          <span>Kitchen of {currentUser.name.split(" ")[0]}</span>
         </div>
       </header>
 
@@ -234,12 +259,12 @@ function Index() {
             aria-label="Search recipes"
             placeholder="Search by recipe name, pantry ingredient, cuisine, or tag…"
             value={query}
-            onChange={e => setQuery(e.target.value)}
+            onChange={(e) => setQuery(e.target.value)}
           />
         </div>
         <Button
           variant="outline"
-          className={`filter-button ${filtersOpen || activeFiltersCount > 0 ? 'active' : ''}`}
+          className={`filter-button ${filtersOpen || activeFiltersCount > 0 ? "active" : ""}`}
           onClick={() => setFiltersOpen(!filtersOpen)}
           aria-expanded={filtersOpen}
         >
@@ -252,14 +277,27 @@ function Index() {
       {filtersOpen && (
         <div className="hidden md:grid bg-card border border-border p-5 rounded-2xl my-4 grid-cols-4 gap-4 shadow-sm animate-in fade-in">
           <div>
-            <label className="text-xs font-semibold text-muted-foreground block mb-1.5">Dietary Profile</label>
+            <label className="text-xs font-semibold text-muted-foreground block mb-1.5">
+              Dietary Profile
+            </label>
             <Select value={diet} onValueChange={setDiet}>
               <SelectTrigger className="w-full text-xs h-9 rounded-xl border-border bg-background">
                 <SelectValue placeholder="Dietary Profile" />
               </SelectTrigger>
               <SelectContent className="rounded-xl border-border bg-popover text-popover-foreground shadow-xl p-1">
-                {['All diets', 'Vegetarian', 'Vegan', 'High protein', 'Gluten-free', 'Balanced'].map(x => (
-                  <SelectItem key={x} value={x} className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer">
+                {[
+                  "All diets",
+                  "Vegetarian",
+                  "Vegan",
+                  "High protein",
+                  "Gluten-free",
+                  "Balanced",
+                ].map((x) => (
+                  <SelectItem
+                    key={x}
+                    value={x}
+                    className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer"
+                  >
                     {x}
                   </SelectItem>
                 ))}
@@ -268,53 +306,83 @@ function Index() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-muted-foreground block mb-1.5">Cuisine Origin</label>
+            <label className="text-xs font-semibold text-muted-foreground block mb-1.5">
+              Cuisine Origin
+            </label>
             <Select value={cuisineFilter} onValueChange={setCuisineFilter}>
               <SelectTrigger className="w-full text-xs h-9 rounded-xl border-border bg-background">
                 <SelectValue placeholder="Cuisine Origin" />
               </SelectTrigger>
               <SelectContent className="rounded-xl border-border bg-popover text-popover-foreground shadow-xl p-1">
-                {['All cuisines', 'Italian', 'Mediterranean', 'American', 'Indian', 'Japanese'].map(x => (
-                  <SelectItem key={x} value={x} className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer">
-                    {x}
-                  </SelectItem>
-                ))}
+                {["All cuisines", "Italian", "Mediterranean", "American", "Indian", "Japanese"].map(
+                  (x) => (
+                    <SelectItem
+                      key={x}
+                      value={x}
+                      className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer"
+                    >
+                      {x}
+                    </SelectItem>
+                  ),
+                )}
               </SelectContent>
             </Select>
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-muted-foreground block mb-1.5">Max Cooking Time</label>
+            <label className="text-xs font-semibold text-muted-foreground block mb-1.5">
+              Max Cooking Time
+            </label>
             <Select value={time} onValueChange={setTime}>
               <SelectTrigger className="w-full text-xs h-9 rounded-xl border-border bg-background">
                 <SelectValue placeholder="Max Cooking Time" />
               </SelectTrigger>
               <SelectContent className="rounded-xl border-border bg-popover text-popover-foreground shadow-xl p-1">
-                <SelectItem value="Any time" className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer">Any time</SelectItem>
-                <SelectItem value="25" className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer">Under 25 minutes</SelectItem>
-                <SelectItem value="35" className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer">Under 35 minutes</SelectItem>
-                <SelectItem value="60" className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer">Under 60 minutes</SelectItem>
+                <SelectItem
+                  value="Any time"
+                  className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer"
+                >
+                  Any time
+                </SelectItem>
+                <SelectItem
+                  value="25"
+                  className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer"
+                >
+                  Under 25 minutes
+                </SelectItem>
+                <SelectItem
+                  value="35"
+                  className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer"
+                >
+                  Under 35 minutes
+                </SelectItem>
+                <SelectItem
+                  value="60"
+                  className="rounded-lg text-xs font-medium py-2 px-2.5 cursor-pointer"
+                >
+                  Under 60 minutes
+                </SelectItem>
               </SelectContent>
             </Select>
           </div>
 
           <div className="flex items-end gap-2">
             <Button
-              variant={pantryMatchOnly ? 'default' : 'outline'}
+              variant={pantryMatchOnly ? "default" : "outline"}
               className="text-xs w-full rounded-lg"
               onClick={() => setPantryMatchOnly(!pantryMatchOnly)}
             >
-              {pantryMatchOnly ? '✓ In Pantry Only' : 'Filter by My Pantry'}
+              {pantryMatchOnly ? "✓ In Pantry Only" : "Filter by My Pantry"}
             </Button>
             <Button
               variant="ghost"
               className="text-xs"
               onClick={() => {
-                setDiet('All diets');
-                setTime('Any time');
-                setCuisineFilter('All cuisines');
-                setQuery('');
-                setCategory('All recipes');
+                setDiet("All diets");
+                setTime("Any time");
+                setCuisineFilter("All cuisines");
+                setQuery("");
+                setCategory("All recipes");
                 setPantryMatchOnly(false);
               }}
             >
@@ -342,17 +410,26 @@ function Index() {
           <div className="space-y-4 my-2">
             {/* Dietary Profile */}
             <div>
-              <span className="text-xs font-semibold text-foreground block mb-2">Dietary Preference</span>
+              <span className="text-xs font-semibold text-foreground block mb-2">
+                Dietary Preference
+              </span>
               <div className="flex flex-wrap gap-1.5">
-                {['All diets', 'Vegetarian', 'Vegan', 'High protein', 'Gluten-free', 'Balanced'].map(d => (
+                {[
+                  "All diets",
+                  "Vegetarian",
+                  "Vegan",
+                  "High protein",
+                  "Gluten-free",
+                  "Balanced",
+                ].map((d) => (
                   <button
                     key={d}
                     type="button"
                     onClick={() => setDiet(d)}
                     className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
                       diet === d
-                        ? 'bg-primary text-primary-foreground border-primary font-semibold shadow-xs'
-                        : 'bg-card text-foreground border-border hover:bg-muted'
+                        ? "bg-primary text-primary-foreground border-primary font-semibold shadow-xs"
+                        : "bg-card text-foreground border-border hover:bg-muted"
                     }`}
                   >
                     {d}
@@ -363,43 +440,49 @@ function Index() {
 
             {/* Cuisine */}
             <div>
-              <span className="text-xs font-semibold text-foreground block mb-2">Cuisine Origin</span>
+              <span className="text-xs font-semibold text-foreground block mb-2">
+                Cuisine Origin
+              </span>
               <div className="flex flex-wrap gap-1.5">
-                {['All cuisines', 'Italian', 'Mediterranean', 'American', 'Indian', 'Japanese'].map(c => (
-                  <button
-                    key={c}
-                    type="button"
-                    onClick={() => setCuisineFilter(c)}
-                    className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
-                      cuisineFilter === c
-                        ? 'bg-clay text-white border-clay font-semibold shadow-xs'
-                        : 'bg-card text-foreground border-border hover:bg-muted'
-                    }`}
-                  >
-                    {c}
-                  </button>
-                ))}
+                {["All cuisines", "Italian", "Mediterranean", "American", "Indian", "Japanese"].map(
+                  (c) => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => setCuisineFilter(c)}
+                      className={`text-xs px-3 py-1.5 rounded-full border transition-all ${
+                        cuisineFilter === c
+                          ? "bg-clay text-white border-clay font-semibold shadow-xs"
+                          : "bg-card text-foreground border-border hover:bg-muted"
+                      }`}
+                    >
+                      {c}
+                    </button>
+                  ),
+                )}
               </div>
             </div>
 
             {/* Cooking Time */}
             <div>
-              <span className="text-xs font-semibold text-foreground block mb-2">Max Cooking Time</span>
+              <span className="text-xs font-semibold text-foreground block mb-2">
+                Max Cooking Time
+              </span>
               <div className="grid grid-cols-2 gap-2">
                 {[
-                  { label: 'Any time', val: 'Any time' },
-                  { label: '< 25 minutes', val: '25' },
-                  { label: '< 35 minutes', val: '35' },
-                  { label: '< 60 minutes', val: '60' },
-                ].map(t => (
+                  { label: "Any time", val: "Any time" },
+                  { label: "< 25 minutes", val: "25" },
+                  { label: "< 35 minutes", val: "35" },
+                  { label: "< 60 minutes", val: "60" },
+                ].map((t) => (
                   <button
                     key={t.val}
                     type="button"
                     onClick={() => setTime(t.val)}
                     className={`text-xs p-2 rounded-xl border text-center transition-all ${
                       time === t.val
-                        ? 'bg-secondary border-primary font-semibold text-primary'
-                        : 'bg-card text-foreground border-border hover:bg-muted'
+                        ? "bg-secondary border-primary font-semibold text-primary"
+                        : "bg-card text-foreground border-border hover:bg-muted"
                     }`}
                   >
                     {t.label}
@@ -415,8 +498,8 @@ function Index() {
                 onClick={() => setPantryMatchOnly(!pantryMatchOnly)}
                 className={`w-full text-xs font-medium py-2.5 px-3 rounded-xl border flex items-center justify-between transition-colors ${
                   pantryMatchOnly
-                    ? 'bg-sage/15 border-sage text-sage font-bold'
-                    : 'bg-card border-border text-foreground'
+                    ? "bg-sage/15 border-sage text-sage font-bold"
+                    : "bg-card border-border text-foreground"
                 }`}
               >
                 <span>Only show recipes matching my pantry</span>
@@ -430,11 +513,11 @@ function Index() {
               variant="outline"
               className="text-xs flex-1 rounded-full h-10"
               onClick={() => {
-                setDiet('All diets');
-                setTime('Any time');
-                setCuisineFilter('All cuisines');
-                setQuery('');
-                setCategory('All recipes');
+                setDiet("All diets");
+                setTime("Any time");
+                setCuisineFilter("All cuisines");
+                setQuery("");
+                setCategory("All recipes");
                 setPantryMatchOnly(false);
               }}
             >
@@ -483,13 +566,13 @@ function Index() {
           </div>
         </div>
         <div className="pantry-chips">
-          {quickPantryOptions.map(name => {
+          {quickPantryOptions.map((name) => {
             const hasItem = pantry.includes(name);
             return (
               <button
                 key={name}
                 type="button"
-                className={`pantry-chip ${hasItem ? 'selected' : ''}`}
+                className={`pantry-chip ${hasItem ? "selected" : ""}`}
                 onClick={() => togglePantryItem(name)}
               >
                 {hasItem && <Check size={12} />}
@@ -508,7 +591,10 @@ function Index() {
                 <div className="flex items-center gap-1.5 flex-wrap">
                   <strong className="text-foreground font-semibold">Pantry Freshness Radar:</strong>
                   <span className="text-amber-900 dark:text-amber-200">
-                    {expiringSoonItems.map(i => `${i.name} (${i.daysRemaining}d left)`).join(', ')} should be used soon!
+                    {expiringSoonItems
+                      .map((i) => `${i.name} (${i.daysRemaining}d left)`)
+                      .join(", ")}{" "}
+                    should be used soon!
                   </span>
                 </div>
                 <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -518,15 +604,15 @@ function Index() {
             </div>
             <Button
               size="sm"
-              variant={expiringOnly ? 'default' : 'outline'}
+              variant={expiringOnly ? "default" : "outline"}
               className={`rounded-full h-7 text-[11px] shrink-0 ${
                 expiringOnly
-                  ? 'bg-amber-600 text-white border-amber-600'
-                  : 'border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/20'
+                  ? "bg-amber-600 text-white border-amber-600"
+                  : "border-amber-500/40 text-amber-900 dark:text-amber-200 hover:bg-amber-500/20"
               }`}
               onClick={() => setExpiringOnly(!expiringOnly)}
             >
-              {expiringOnly ? '✓ Filtering Expiring Items' : 'Cook With Expiring Items'}
+              {expiringOnly ? "✓ Filtering Expiring Items" : "Cook With Expiring Items"}
             </Button>
           </div>
         )}
@@ -540,7 +626,7 @@ function Index() {
               key={name}
               variant="ghost"
               onClick={() => setCategory(name)}
-              className={category === name ? 'category-active' : ''}
+              className={category === name ? "category-active" : ""}
             >
               <Icon size={14} className="mr-1.5 shrink-0" />
               <span>{name}</span>
@@ -554,12 +640,12 @@ function Index() {
               onClick={() => setHealthMatchOnly(!healthMatchOnly)}
               className={`sm:!hidden mobile-health-tab rounded-full text-[13px] h-[38px] px-3.5 shrink-0 gap-1.5 border transition-all shadow-2xs font-medium cursor-pointer ${
                 healthMatchOnly
-                  ? 'bg-sage text-white border-sage shadow-sm font-semibold'
-                  : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary'
+                  ? "bg-sage text-white border-sage shadow-sm font-semibold"
+                  : "border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary"
               }`}
               title="Filter recipes customized for your metabolic health conditions"
             >
-              <ShieldCheck size={14} className={healthMatchOnly ? 'text-white' : 'text-sage'} />
+              <ShieldCheck size={14} className={healthMatchOnly ? "text-white" : "text-sage"} />
               <span>My Health Profile</span>
               {healthMatchOnly && <Check size={13} />}
             </Button>
@@ -573,12 +659,12 @@ function Index() {
             onClick={() => setHealthMatchOnly(!healthMatchOnly)}
             className={`hidden sm:inline-flex rounded-full text-[13px] h-[38px] px-4 shrink-0 gap-2 border transition-all shadow-2xs font-medium cursor-pointer ${
               healthMatchOnly
-                ? 'bg-sage text-white border-sage shadow-sm font-semibold'
-                : 'border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary'
+                ? "bg-sage text-white border-sage shadow-sm font-semibold"
+                : "border-border bg-card text-muted-foreground hover:text-foreground hover:bg-secondary"
             }`}
             title="Filter recipes customized for your metabolic health conditions"
           >
-            <ShieldCheck size={14} className={healthMatchOnly ? 'text-white' : 'text-sage'} />
+            <ShieldCheck size={14} className={healthMatchOnly ? "text-white" : "text-sage"} />
             <span>My Health Profile</span>
             {healthMatchOnly && <Check size={13} />}
           </Button>
@@ -586,7 +672,7 @@ function Index() {
       </div>
 
       {/* Featured Recipe Hero (Only on pristine discover state) */}
-      {!query && category === 'All recipes' && diet === 'All diets' && time === 'Any time' && (
+      {!query && category === "All recipes" && diet === "All diets" && time === "Any time" && (
         <section className="featured-recipe">
           <img
             src={pasta}
@@ -598,16 +684,14 @@ function Index() {
             fetchPriority="high"
           />
           <div className="featured-copy">
-            <span className="eyebrow">
-              RECIPE OF THE DAY
-            </span>
+            <span className="eyebrow">RECIPE OF THE DAY</span>
             <h2>
-              Lemon, ricotta<br />
-              & a little sunshine.
+              Lemon, ricotta
+              <br />& a little sunshine.
             </h2>
             <p>
-              Emulsified with starchy pasta water, freshly zested citrus, and fragrant hand-torn basil.
-              Simple ingredients, extraordinary comfort.
+              Emulsified with starchy pasta water, freshly zested citrus, and fragrant hand-torn
+              basil. Simple ingredients, extraordinary comfort.
             </p>
             <div className="featured-meta">
               <span>
@@ -627,8 +711,10 @@ function Index() {
                   params={{
                     id:
                       items.find(
-                        (r) => r.id === 'lemon-herb-pasta' || r.id === 'lemon-ricotta-pasta'
-                      )?.id || items[0]?.id || 'lemon-herb-pasta',
+                        (r) => r.id === "lemon-herb-pasta" || r.id === "lemon-ricotta-pasta",
+                      )?.id ||
+                      items[0]?.id ||
+                      "lemon-herb-pasta",
                   }}
                 >
                   Let’s make it <ArrowUpRight size={16} />
@@ -650,7 +736,7 @@ function Index() {
                 "{query}"
                 <button
                   type="button"
-                  onClick={() => setQuery('')}
+                  onClick={() => setQuery("")}
                   className="hover:text-destructive text-muted-foreground transition-colors ml-0.5"
                   title="Remove query filter"
                 >
@@ -658,12 +744,12 @@ function Index() {
                 </button>
               </span>
             )}
-            {category !== 'All recipes' && (
+            {category !== "All recipes" && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-card border border-border text-foreground">
                 Category: {category}
                 <button
                   type="button"
-                  onClick={() => setCategory('All recipes')}
+                  onClick={() => setCategory("All recipes")}
                   className="hover:text-destructive text-muted-foreground transition-colors ml-0.5"
                   title="Clear category"
                 >
@@ -671,12 +757,12 @@ function Index() {
                 </button>
               </span>
             )}
-            {diet !== 'All diets' && (
+            {diet !== "All diets" && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-card border border-border text-foreground">
                 Diet: {diet}
                 <button
                   type="button"
-                  onClick={() => setDiet('All diets')}
+                  onClick={() => setDiet("All diets")}
                   className="hover:text-destructive text-muted-foreground transition-colors ml-0.5"
                   title="Clear diet filter"
                 >
@@ -684,12 +770,12 @@ function Index() {
                 </button>
               </span>
             )}
-            {cuisineFilter !== 'All cuisines' && (
+            {cuisineFilter !== "All cuisines" && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-card border border-border text-foreground">
                 Cuisine: {cuisineFilter}
                 <button
                   type="button"
-                  onClick={() => setCuisineFilter('All cuisines')}
+                  onClick={() => setCuisineFilter("All cuisines")}
                   className="hover:text-destructive text-muted-foreground transition-colors ml-0.5"
                   title="Clear cuisine filter"
                 >
@@ -697,12 +783,12 @@ function Index() {
                 </button>
               </span>
             )}
-            {time !== 'Any time' && (
+            {time !== "Any time" && (
               <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs bg-card border border-border text-foreground">
                 Max {time} min
                 <button
                   type="button"
-                  onClick={() => setTime('Any time')}
+                  onClick={() => setTime("Any time")}
                   className="hover:text-destructive text-muted-foreground transition-colors ml-0.5"
                   title="Clear time limit"
                 >
@@ -726,11 +812,11 @@ function Index() {
             <button
               type="button"
               onClick={() => {
-                setQuery('');
-                setCategory('All recipes');
-                setDiet('All diets');
-                setTime('Any time');
-                setCuisineFilter('All cuisines');
+                setQuery("");
+                setCategory("All recipes");
+                setDiet("All diets");
+                setTime("Any time");
+                setCuisineFilter("All cuisines");
                 setPantryMatchOnly(false);
               }}
               className="text-xs text-clay hover:underline ml-2 font-medium"
@@ -744,20 +830,24 @@ function Index() {
           <div>
             <div className="flex items-center gap-2 mb-1">
               <span className="eyebrow">
-                {pantryMatchOnly ? 'PANTRY MATCH RESULTS' : 'RECOMMENDED FOR YOU'}
+                {pantryMatchOnly ? "PANTRY MATCH RESULTS" : "RECOMMENDED FOR YOU"}
               </span>
               <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground tabular-nums">
-                {processedRecipes.length} {processedRecipes.length === 1 ? 'recipe' : 'recipes'}
+                {processedRecipes.length} {processedRecipes.length === 1 ? "recipe" : "recipes"}
               </span>
             </div>
             <h2>
-              {query || category !== 'All recipes' ? 'Search & Filter Results' : 'Made for your kind of cooking'}
+              {query || category !== "All recipes"
+                ? "Search & Filter Results"
+                : "Made for your kind of cooking"}
               <span className="text-clay">.</span>
             </h2>
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-            <span className="text-xs font-medium text-muted-foreground hidden sm:inline whitespace-nowrap">Sort:</span>
+            <span className="text-xs font-medium text-muted-foreground hidden sm:inline whitespace-nowrap">
+              Sort:
+            </span>
             <Select value={sort} onValueChange={setSort}>
               <SelectTrigger
                 aria-label="Sort recipes"
@@ -766,19 +856,14 @@ function Index() {
                 <ArrowUpDown size={12} className="text-primary shrink-0" />
                 <SelectValue placeholder="Sort" />
               </SelectTrigger>
-              <SelectContent align="end" className="rounded-2xl border-border bg-popover text-popover-foreground shadow-xl p-1.5 min-w-[220px]">
-                <SelectItem value="Recommended">
-                  Recommended (Relational Match)
-                </SelectItem>
-                <SelectItem value="Pantry match">
-                  Highest Pantry Overlap
-                </SelectItem>
-                <SelectItem value="Quickest first">
-                  Quickest first
-                </SelectItem>
-                <SelectItem value="Highest rated">
-                  Highest rated
-                </SelectItem>
+              <SelectContent
+                align="end"
+                className="rounded-2xl border-border bg-popover text-popover-foreground shadow-xl p-1.5 min-w-[220px]"
+              >
+                <SelectItem value="Recommended">Recommended (Relational Match)</SelectItem>
+                <SelectItem value="Pantry match">Highest Pantry Overlap</SelectItem>
+                <SelectItem value="Quickest first">Quickest first</SelectItem>
+                <SelectItem value="Highest rated">Highest rated</SelectItem>
               </SelectContent>
             </Select>
           </div>
@@ -805,11 +890,11 @@ function Index() {
               <Button
                 className="rounded-full bg-clay text-white px-6 text-xs shadow-sm hover:bg-clay/90"
                 onClick={() => {
-                  setQuery('');
-                  setCategory('All recipes');
-                  setDiet('All diets');
-                  setTime('Any time');
-                  setCuisineFilter('All cuisines');
+                  setQuery("");
+                  setCategory("All recipes");
+                  setDiet("All diets");
+                  setTime("Any time");
+                  setCuisineFilter("All cuisines");
                   setPantryMatchOnly(false);
                 }}
               >
@@ -826,13 +911,19 @@ function Index() {
           <span className="eyebrow">
             <Heart size={14} /> YOUR CULINARY LEGACY
           </span>
-          <h2 className="text-xl sm:text-2xl mt-1 mb-2 font-serif font-bold">Some recipes deserve to be kept forever.</h2>
+          <h2 className="text-xl sm:text-2xl mt-1 mb-2 font-serif font-bold">
+            Some recipes deserve to be kept forever.
+          </h2>
           <p className="text-xs sm:text-sm text-muted-foreground max-width-xl">
-            Grandmother’s handwritten card, that weeknight experiment, or your signature Sunday roast.
-            Give them a permanent, searchable home in RecipeVault.
+            Grandmother’s handwritten card, that weeknight experiment, or your signature Sunday
+            roast. Give them a permanent, searchable home in RecipeVault.
           </p>
         </div>
-        <Button variant="outline" asChild className="rounded-full px-5 sm:px-6 h-9 sm:h-10 text-xs sm:text-sm shrink-0 w-full sm:w-auto">
+        <Button
+          variant="outline"
+          asChild
+          className="rounded-full px-5 sm:px-6 h-9 sm:h-10 text-xs sm:text-sm shrink-0 w-full sm:w-auto"
+        >
           <Link to="/create">
             Add a family recipe <ArrowRight size={15} className="ml-2" />
           </Link>

@@ -1,35 +1,43 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { useState } from 'react';
-import { HeartPulse, ArrowUpRight, Scale, ShieldCheck, Coins, ChevronDown, Check } from 'lucide-react';
-import { PageHeading, RecipeCard } from '@/components/recipe-card';
-import { useVault } from '@/components/vault-provider';
-import { pageMeta } from '@/lib/metadata';
-import { nutritionFAQs, evaluateRecipeHealthConditions, calculateRecipeCost } from '@/lib/recipes';
-import { Button } from '@/components/ui/button';
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useState } from "react";
+import {
+  HeartPulse,
+  ArrowUpRight,
+  Scale,
+  ShieldCheck,
+  Coins,
+  ChevronDown,
+  Check,
+} from "lucide-react";
+import { PageHeading, RecipeCard } from "@/components/recipe-card";
+import { useVault } from "@/components/vault-provider";
+import { pageMeta } from "@/lib/metadata";
+import { nutritionFAQs, evaluateRecipeHealthConditions, calculateRecipeCost } from "@/lib/recipes";
+import { Button } from "@/components/ui/button";
 
-export const Route = createFileRoute('/nutrition')({
+export const Route = createFileRoute("/nutrition")({
   component: Nutrition,
   head: () =>
     pageMeta(
-      'Nutrition & Wellbeing Intelligence',
-      'Compare illustrative recipe nutrition, analyze macronutrient balance, and explore culinary science FAQs.'
+      "Nutrition & Wellbeing Intelligence",
+      "Compare illustrative recipe nutrition, analyze macronutrient balance, and explore culinary science FAQs.",
     ),
 });
 
 function Nutrition() {
   const { items } = useVault();
-  const [firstId, setFirstId] = useState(items[0]?.id ?? '');
-  const [secondId, setSecondId] = useState(items[1]?.id ?? items[0]?.id ?? '');
+  const [firstId, setFirstId] = useState(items[0]?.id ?? "");
+  const [secondId, setSecondId] = useState(items[1]?.id ?? items[0]?.id ?? "");
 
-  const recipeA = items.find(r => r.id === firstId);
-  const recipeB = items.find(r => r.id === secondId);
+  const recipeA = items.find((r) => r.id === firstId);
+  const recipeB = items.find((r) => r.id === secondId);
 
   const nutrients = [
-    { key: 'calories', label: 'Energy (Calories)', unit: 'kcal', max: 800 },
-    { key: 'protein', label: 'Protein', unit: 'g', max: 60 },
-    { key: 'carbs', label: 'Carbohydrates', unit: 'g', max: 100 },
-    { key: 'fat', label: 'Total Fat', unit: 'g', max: 50 },
-    { key: 'fiber', label: 'Dietary Fiber', unit: 'g', max: 15 },
+    { key: "calories", label: "Energy (Calories)", unit: "kcal", max: 800 },
+    { key: "protein", label: "Protein", unit: "g", max: 60 },
+    { key: "carbs", label: "Carbohydrates", unit: "g", max: 100 },
+    { key: "fat", label: "Total Fat", unit: "g", max: 50 },
+    { key: "fiber", label: "Dietary Fiber", unit: "g", max: 15 },
   ] as const;
 
   return (
@@ -51,8 +59,9 @@ function Nutrition() {
           </h3>
         </div>
         <p className="text-[11.5px] sm:text-xs text-muted-foreground leading-relaxed pl-0 sm:pl-9.5">
-          Nutritional metrics in RecipeVault are approximations derived from baseline ingredient references.
-          They are intended for everyday home cooking and meal exploration, not clinical treatment or diagnostic medical advice.
+          Nutritional metrics in RecipeVault are approximations derived from baseline ingredient
+          references. They are intended for everyday home cooking and meal exploration, not clinical
+          treatment or diagnostic medical advice.
         </p>
       </div>
 
@@ -83,10 +92,10 @@ function Nutrition() {
               aria-label="First recipe to compare"
               className="w-full text-xs h-10 px-3 rounded-xl border border-border bg-background shadow-2xs font-medium focus:ring-1 focus:ring-primary cursor-pointer truncate"
               value={firstId}
-              onChange={e => setFirstId(e.target.value)}
+              onChange={(e) => setFirstId(e.target.value)}
               suppressHydrationWarning
             >
-              {items.map(r => (
+              {items.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.title} ({r.calories} kcal · {r.protein}g protein)
                 </option>
@@ -103,10 +112,10 @@ function Nutrition() {
               aria-label="Second recipe to compare"
               className="w-full text-xs h-10 px-3 rounded-xl border border-border bg-background shadow-2xs font-medium focus:ring-1 focus:ring-primary cursor-pointer truncate"
               value={secondId}
-              onChange={e => setSecondId(e.target.value)}
+              onChange={(e) => setSecondId(e.target.value)}
               suppressHydrationWarning
             >
-              {items.map(r => (
+              {items.map((r) => (
                 <option key={r.id} value={r.id}>
                   {r.title} ({r.calories} kcal · {r.protein}g protein)
                 </option>
@@ -118,17 +127,22 @@ function Nutrition() {
         {/* Comparison Visualizer with Progress Bars */}
         <div className="space-y-3 sm:space-y-3.5">
           {nutrients.map(({ key, label, unit, max }) => {
-            const valA = (recipeA as any)?.[key] || 0;
-            const valB = (recipeB as any)?.[key] || 0;
+            const valA = recipeA?.[key] ?? 0;
+            const valB = recipeB?.[key] ?? 0;
             const pctA = Math.min((valA / max) * 100, 100);
             const pctB = Math.min((valB / max) * 100, 100);
 
             return (
-              <div key={key} className="bg-background border border-border p-3 sm:p-4 rounded-2xl shadow-2xs space-y-2.5">
+              <div
+                key={key}
+                className="bg-background border border-border p-3 sm:p-4 rounded-2xl shadow-2xs space-y-2.5"
+              >
                 {/* Nutrient Header */}
                 <div className="flex items-center justify-between border-b border-border/50 pb-2">
                   <span className="font-semibold text-xs sm:text-sm text-foreground">{label}</span>
-                  <span className="text-[11px] text-muted-foreground font-mono">Daily ref: {max} {unit}</span>
+                  <span className="text-[11px] text-muted-foreground font-mono">
+                    Daily ref: {max} {unit}
+                  </span>
                 </div>
 
                 {/* Dish A Metric & Progress */}
@@ -136,7 +150,9 @@ function Nutrition() {
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground truncate max-w-[200px] sm:max-w-xs flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-primary shrink-0" />
-                      <span className="truncate font-medium">{recipeA?.title || 'Primary Dish'}</span>
+                      <span className="truncate font-medium">
+                        {recipeA?.title || "Primary Dish"}
+                      </span>
                     </span>
                     <strong className="text-primary font-bold shrink-0 tabular font-mono">
                       {valA} {unit}
@@ -155,7 +171,9 @@ function Nutrition() {
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-muted-foreground truncate max-w-[200px] sm:max-w-xs flex items-center gap-1.5">
                       <span className="w-2 h-2 rounded-full bg-sage shrink-0" />
-                      <span className="truncate font-medium">{recipeB?.title || 'Compare Dish'}</span>
+                      <span className="truncate font-medium">
+                        {recipeB?.title || "Compare Dish"}
+                      </span>
                     </span>
                     <strong className="text-sage font-bold shrink-0 tabular font-mono">
                       {valB} {unit}
@@ -176,10 +194,18 @@ function Nutrition() {
         {/* Health & Economics Comparative Summary */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4 mt-6 pt-5 border-t border-border/60">
           {[
-            { recipe: recipeA, color: 'primary', label: 'Primary Dish (A)', dotClass: 'bg-primary' },
-            { recipe: recipeB, color: 'sage', label: 'Compare Against (B)', dotClass: 'bg-sage' },
+            {
+              recipe: recipeA,
+              color: "primary",
+              label: "Primary Dish (A)",
+              dotClass: "bg-primary",
+            },
+            { recipe: recipeB, color: "sage", label: "Compare Against (B)", dotClass: "bg-sage" },
           ].map(({ recipe, color, label: dishLabel, dotClass }, i) => (
-            <div key={i} className="p-3.5 sm:p-4 rounded-2xl bg-background border border-border shadow-2xs space-y-3">
+            <div
+              key={i}
+              className="p-3.5 sm:p-4 rounded-2xl bg-background border border-border shadow-2xs space-y-3"
+            >
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-bold tracking-wider uppercase flex items-center gap-1.5 text-muted-foreground">
                   <span className={`w-2 h-2 rounded-full ${dotClass}`} /> {dishLabel}
@@ -196,21 +222,25 @@ function Nutrition() {
               </div>
 
               <h4 className="font-serif font-semibold text-sm sm:text-base text-foreground leading-snug">
-                {recipe?.title || 'No recipe selected'}
+                {recipe?.title || "No recipe selected"}
               </h4>
 
               {/* Metrics Grid */}
               <div className="grid grid-cols-2 gap-2 pt-1">
                 <div className="bg-muted/30 border border-border/50 rounded-xl p-2.5">
-                  <span className="text-[10.5px] text-muted-foreground block mb-0.5 font-medium">Net Carbs</span>
+                  <span className="text-[10.5px] text-muted-foreground block mb-0.5 font-medium">
+                    Net Carbs
+                  </span>
                   <strong className="text-sm font-mono text-foreground">
                     {Math.max(0, (recipe?.carbs ?? 0) - (recipe?.fiber ?? 0))}g
                   </strong>
                 </div>
                 <div className="bg-muted/30 border border-border/50 rounded-xl p-2.5">
-                  <span className="text-[10.5px] text-muted-foreground block mb-0.5 font-medium">Est. Cost / Serving</span>
+                  <span className="text-[10.5px] text-muted-foreground block mb-0.5 font-medium">
+                    Est. Cost / Serving
+                  </span>
                   <strong className="text-sm font-mono text-primary font-bold">
-                    ${recipe ? calculateRecipeCost(recipe).costPerServing.toFixed(2) : '0.00'}
+                    ${recipe ? calculateRecipeCost(recipe).costPerServing.toFixed(2) : "0.00"}
                   </strong>
                 </div>
               </div>
@@ -221,11 +251,12 @@ function Nutrition() {
                   Health & Diet Suitability:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
-                  {recipe && evaluateRecipeHealthConditions(recipe).filter(h => h.isMatch).length > 0 ? (
+                  {recipe &&
+                  evaluateRecipeHealthConditions(recipe).filter((h) => h.isMatch).length > 0 ? (
                     evaluateRecipeHealthConditions(recipe)
-                      .filter(h => h.isMatch)
+                      .filter((h) => h.isMatch)
                       .slice(0, 3)
-                      .map(h => (
+                      .map((h) => (
                         <span
                           key={h.conditionId}
                           className="text-[10.5px] font-medium px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 flex items-center gap-1 shadow-2xs"
@@ -235,7 +266,9 @@ function Nutrition() {
                         </span>
                       ))
                   ) : (
-                    <span className="text-[10.5px] text-muted-foreground italic">General Balanced Profile</span>
+                    <span className="text-[10.5px] text-muted-foreground italic">
+                      General Balanced Profile
+                    </span>
                   )}
                 </div>
               </div>
@@ -258,9 +291,9 @@ function Nutrition() {
 
         <div className="recipe-grid">
           {items
-            .filter(r => r.protein >= 15)
+            .filter((r) => r.protein >= 15)
             .slice(0, 3)
-            .map(r => (
+            .map((r) => (
               <RecipeCard key={r.id} recipe={r} />
             ))}
         </div>
@@ -269,9 +302,7 @@ function Nutrition() {
       {/* Culinary & Nutrition FAQs */}
       <section className="faq-section bg-card border border-border p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl shadow-sm my-8 sm:my-10">
         <div className="mb-4 sm:mb-6">
-          <span className="eyebrow">
-            CULINARY SCIENCE & NUTRITION
-          </span>
+          <span className="eyebrow">CULINARY SCIENCE & NUTRITION</span>
           <h2 className="text-xl sm:text-2xl font-serif mt-1">Frequently Asked Questions</h2>
           <p className="text-xs text-muted-foreground mt-1">
             Understanding cooking chemistry, macronutrients, and portion scaling.
@@ -279,14 +310,17 @@ function Nutrition() {
         </div>
 
         <div className="space-y-2.5 sm:space-y-3">
-          {nutritionFAQs.map(faq => (
+          {nutritionFAQs.map((faq) => (
             <details
               key={faq.id}
               className="group border border-border rounded-xl sm:rounded-2xl p-3.5 sm:p-4 bg-background transition-all open:bg-secondary/40"
             >
               <summary className="font-serif text-sm sm:text-base font-medium cursor-pointer flex items-center justify-between gap-3 select-none py-0.5">
                 <span>{faq.question}</span>
-                <ChevronDown size={16} className="text-muted-foreground group-open:rotate-180 transition-transform shrink-0" />
+                <ChevronDown
+                  size={16}
+                  className="text-muted-foreground group-open:rotate-180 transition-transform shrink-0"
+                />
               </summary>
               <p className="text-xs text-muted-foreground leading-relaxed mt-2.5 pt-2.5 border-t border-border">
                 {faq.answer}

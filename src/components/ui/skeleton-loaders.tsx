@@ -103,7 +103,10 @@ export function RecipeDetailSkeleton() {
           <Skeleton className="h-6 w-36 rounded-md" />
           <div className="space-y-3 pt-2">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="flex items-center justify-between py-2 border-b border-border/40">
+              <div
+                key={i}
+                className="flex items-center justify-between py-2 border-b border-border/40"
+              >
                 <div className="flex items-center gap-3">
                   <Skeleton className="h-4 w-4 rounded-sm" />
                   <Skeleton className="h-4 w-32 rounded-md" />

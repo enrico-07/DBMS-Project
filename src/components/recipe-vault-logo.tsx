@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 interface LogoProps extends React.SVGProps<SVGSVGElement> {
   size?: number;
@@ -6,9 +6,14 @@ interface LogoProps extends React.SVGProps<SVGSVGElement> {
   showText?: boolean;
 }
 
-export function RecipeVaultLogo({ size = 36, className = '', showText = false, ...props }: LogoProps) {
+export function RecipeVaultLogo({
+  size = 36,
+  className = "",
+  showText = false,
+  ...props
+}: LogoProps) {
   const rawId = React.useId();
-  const id = rawId.replace(/[^a-zA-Z0-9-_]/g, '');
+  const id = rawId.replace(/[^a-zA-Z0-9-_]/g, "");
   const squircleGradId = `rv-squircle-${id}`;
   const terracottaGradId = `rv-terracotta-${id}`;
 

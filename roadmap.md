@@ -8,7 +8,7 @@
 - [x] **Native-Feeling Mobile Responsive Overhaul**:
   - Snappy 2-column mobile recipe grid (`grid-cols-2`) displaying 4–6 recipes per screen height.
   - 5-tab fixed bottom dock (Discover, Cookbook, Add (+), Planner, Pantry) with iOS/Android safe area padding.
-  - Day-Picker 7-day strip on the meal planner focusing on a single day's 3 meals (*Breakfast, Lunch, Dinner*).
+  - Day-Picker 7-day strip on the meal planner focusing on a single day's 3 meals (_Breakfast, Lunch, Dinner_).
   - Single-row horizontal pantry scrolling strip with shelf freshness warnings.
   - Touch bottom-sheet filter modal for dietary tags, cuisines, and prep time sliders.
 - [x] **Relational DBMS Architecture & Schema**:
@@ -40,7 +40,7 @@
   - Complete 3-step interactive Account Recovery (Forgot Password) flow with 1-click demo code filler (`784912`).
   - Redesigned 1-click persona switch cards with 36px avatars and 0px horizontal overflow.
 - [x] **Settings & Circadian Rhythm Environment**:
-  - Compact 3-chip circadian schedule grid (*Morning: 6 AM – 12 PM*, *Afternoon: 12 PM – 7 PM*, *Night: 7 PM – 6 AM*).
+  - Compact 3-chip circadian schedule grid (_Morning: 6 AM – 12 PM_, _Afternoon: 12 PM – 7 PM_, _Night: 7 PM – 6 AM_).
   - Active atmosphere theme cards with glowing status indicators.
   - Relational database metric counters and storage management.
 - [x] **Production Cloud Deployment & Vercel Readiness**:

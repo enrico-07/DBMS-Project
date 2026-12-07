@@ -39,15 +39,8 @@ export function CommandPalette({
   onOpenChange: (open: boolean) => void;
 }) {
   const navigate = useNavigate();
-  const {
-    items,
-    setTheme,
-    switchUser,
-    allUsers,
-    currentUser,
-    resetDatabase,
-    addPantryItem,
-  } = useVault();
+  const { items, setTheme, switchUser, allUsers, currentUser, resetDatabase, addPantryItem } =
+    useVault();
 
   const [search, setSearch] = useState("");
 
@@ -101,9 +94,7 @@ export function CommandPalette({
                   className="w-8 h-8 rounded-lg object-cover shrink-0 border border-border"
                 />
                 <div>
-                  <span className="font-medium text-xs text-foreground block">
-                    {recipe.title}
-                  </span>
+                  <span className="font-medium text-xs text-foreground block">{recipe.title}</span>
                   <span className="text-[11px] text-muted-foreground flex items-center gap-1.5">
                     <span>{recipe.cuisine}</span>
                     <span>·</span>
